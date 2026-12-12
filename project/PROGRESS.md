@@ -24,3 +24,9 @@
 - P00-A07 Typesense Cloud draft committed. 3-node HA, 4GB RAM / 4vCPU each at launch, 20GB disk, SDN off, 1024d vectors via Matryoshka truncation. Collection schema draft for products and brands. Region tied to B-HOST-01.
 - P00-A07 merged into `main` as 3406875 (PR #8).
 - P00-A08 hosting evaluation draft committed. Target AWS Mumbai (ap-south-1) co-location: Supabase + Vercel bom1 + Upstash Mumbai. Recommend Fly.io Mumbai for API + workers in place of Railway Singapore (no India region). RPO/RTO proposal per system; cost envelope ≈$500/month launch baseline before scale.
+- P00-A08 merged into `main` as d77193c (PR #9).
+- P00-A09 deep-link / attribution draft committed. FDL ruled out; recommend native Universal/App Links + Software Mansion Detour at launch; paid attribution SDKs (Branch / AppsFlyer OneLink) deferred to Phase 17. iOS attribution-precision risk flagged so finance rules don't depend on it.
+- P00-A10 scope folded into P00-A05 draft; Codex to produce consolidated enrollment checklist once B-RULE-10 decided.
+
+### Phase 00 Track A status
+All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or queued, in the case of A10's consolidated checklist). Awaiting founder decisions on B-RULE-01..10 and dev-account provisioning before Codex independent verification can run with live sandboxes.

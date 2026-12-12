@@ -158,6 +158,31 @@
   - **Founder:** approve direction (Mumbai co-location + Fly.io for workers); authorize dev-project provisioning on Supabase, Vercel, Upstash, Typesense.
   - **Codex:** verify current Supabase Mumbai GA, request backup-location statement, verify Vercel `bom1` Pro features, build a per-plan cost calculator for review.
 
+## 2026-12-13 — Claude — P00-A09
+- Task: Deep link / attribution SDK plan (draft).
+- Scope: Firebase Dynamic Links sunset (2025-08-25) ruled out. Native Universal Links + App Links cover installed-app routing but not deferred deep links or install attribution. Recommended a minimal launch layer (native links + Software Mansion `@swmansion/react-native-detour` for deferred DL; Android Install Referrer; iOS clipboard with consent), deferring paid attribution SDKs (Branch, AppsFlyer OneLink) to Phase 17 when marketing spend justifies the cost. Documented iOS attribution-precision risk post-ATT so finance rules do not depend on it.
+- Files changed: `docs/INTEGRATIONS.md`, `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md`.
+- Commit SHA: pending (worktree `claude/p00-a09-deep-links`).
+- Tests run: none.
+- External evidence: AppsFlyer FDL guide, Expo linking docs, Software Mansion Detour post, Branch billing page, AppsFlyer pricing page — all 2026-12-13.
+- Limitations:
+  - No kiyumoo.com AASA/assetlinks files drafted (depends on domain + bundle IDs).
+  - No referral `ref_token` server design yet.
+- Next action and owner:
+  - **Founder:** confirm launch posture (minimal layer) or request paid SDK from day one; register `kiyumoo.com`.
+  - **Codex:** draft `apple-app-site-association` and `assetlinks.json` templates once bundle IDs + cert fingerprints exist; design `ref_token` endpoint and verification flow aligned with `docs/BUSINESS_RULES.md` referral rules.
+
+## 2026-12-13 — Claude — P00-A10
+- Task: App-store enrollment plan.
+- Scope: Scope folded into P00-A05 already covers Apple Developer Program org enrollment (DUNS, legal entity, >=4w buffer) and Google Play Console organization verification (DUNS via payments profile, Search Console–verified website). P00-A10 keeps task status open so Codex can produce a **consolidated enrollment checklist** (owners, target dates, document list) once B-RULE-10 lands.
+- Files changed: `project/TASKS.md`.
+- Commit SHA: pending.
+- Tests run: none.
+- Limitations: Checklist cannot be drafted usefully until legal entity + domain are confirmed.
+- Next action and owner:
+  - **Founder:** B-RULE-10 + domain registration.
+  - **Codex:** once decided, produce enrollment checklist file (owners, dates, docs).
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
