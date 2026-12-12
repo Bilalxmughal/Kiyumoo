@@ -168,5 +168,70 @@ Codex cannot produce transcripts until the founder (or a brand partner) secures 
 
 ---
 
-## Payments, OTP, push, AI, search, hosting, deep links
-Pending tasks P00-A03..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## Payments / payouts feasibility (P00-A03, draft)
+Drafted by Claude 2026-12-13. **Not legal advice.** Every item in this section is contingent on written confirmation from the State Bank of Pakistan Payment Systems Department and Pakistani counsel. No provider contacted. No credentials held.
+
+### Regulatory posture (critical)
+- **Kiyumoo must not hold customer or merchant float as principal.** SBP's PSO/PSP rules state that PSOs/PSPs "will not act as custodian of consumer's money or perform any banking function(s) as defined in BCO, 1962", and PSO/PSP licence requires a registered company with prescribed paid-up capital (PKR 200M minimum per SBP payments page; secondary sources mention higher tiers for EMIs scaling with e-money float). An earlier commentary notes that absent explicit SBP marketplace guidance, a platform providing payment settlement or intermediating a payment transaction "shall require a PSO/PSP licence". This is dated; verify current SBP position through Payment Systems Department.
+- **Implication for Kiyumoo (preserves approved rules):**
+  - Merchant-owned Shopify checkout stands — customer payment never touches Kiyumoo's accounts. `docs/BUSINESS_RULES.md` already requires this.
+  - **Cashback and referral payouts** to customers, and **commission collection** from merchants, both involve Kiyumoo moving money. These flows require either (a) a PSO/PSP or EMI partnership (payout via a licensed entity's rails; Kiyumoo issues instruction, licensed entity holds and disburses) or (b) direct bank-channel with Kiyumoo as commercial customer settling point-to-point.
+  - Voucher-as-discount reimbursement (Rs 5000 − Rs 300 example in `docs/BUSINESS_RULES.md`) is not a money movement from Kiyumoo to the customer; it's a merchant discount funded by a Kiyumoo payable to the merchant. That's **easier** regulatorily than a cash payout to a customer.
+- **Open questions (founder + counsel):**
+  - Will Kiyumoo operate as a registered company (B-RULE-10) with the capital headroom to hold float as EMI, or route through a partner? EMI licensing is multi-stage (In-Principle → Pilot → Final) and slow; EMI is almost certainly out of scope for launch.
+  - Will cashback payouts happen only as **vouchers used on merchant checkouts** (no outbound money movement) at launch, with bank/wallet payouts deferred? This keeps Kiyumoo off regulated payout rails at launch and matches the "voucher subject to provider/legal approval" caveat in `docs/BUSINESS_RULES.md`.
+- **Sources:**
+  - [SBP — Payment Systems](https://www.sbp.org.pk/our-operations/payment-systems) (read 2026-12-13)
+  - [SBP — List of PSOs/PSPs (PDF)](https://www.sbp.org.pk/assets/document/List-PSOs-PSPs.pdf) (read 2026-12-13)
+  - [SBP BPRD Handbook for Licensing 2026 (PDF)](https://www.sbp.org.pk/assets/documents/circulars/BPRD-2026-C3-Handbook.pdf) (read 2026-12-13)
+  - [KPMG — Regulations for EMIs (PDF)](https://assets.kpmg.com/content/dam/kpmg/pk/pdf/2019/04/A%20brief%20on%20Regulations%20for%20EMIs.pdf) (read 2026-12-13, dated)
+  - Secondary: [Courting the Law — Pakistani law and online marketplaces (2021 commentary)](https://courtingthelaw.com/2021/11/03/commentary/pakistani-law-and-online-marketplaces-an-enigma/)
+
+### Merchant → platform (commission collection) matrix
+Commission earned on delivery is settled out-of-band by any of the three mechanisms listed in `docs/BUSINESS_RULES.md`: bank transfer with receipt, payment gateway, or prepaid merchant balance. Shopify Billing is **not** the path (see P00-A01 § 6).
+
+| Route | How it works | Evidence status | Blocker |
+|---|---|---|---|
+| Bank transfer with receipt | Merchant pushes to Kiyumoo bank account; Kiyumoo ops attach receipt to invoice; manual reconciliation at first, automated via 1LINK Open API or bank statement feed later | **Primary path at launch** — zero integration risk | B-RULE-10 legal entity required to open bank account |
+| Payment gateway | Kiyumoo invoices via licensed PSO/PSP (PayFast, Safepay); merchant pays by card/bank; gateway settles to Kiyumoo bank | Both PayFast and Safepay are listed on SBP's PSO/PSP register | Requires Kiyumoo entity + merchant-of-record agreement with gateway |
+| Prepaid balance | Merchant pre-funds Kiyumoo account via bank/gateway; commission debited from balance each delivery | Depends on gateway path; same blockers | Gateway path blocker |
+
+### Platform → customer (cashback/referral payout) matrix
+This is the regulated leg. Every row depends on (a) B-RULE-10 legal entity and (b) a documented licensed-partner relationship.
+
+| Provider | Product | API signal | Auth/flow | KYC burden | Evidence status | Blocker |
+|---|---|---|---|---|---|---|
+| JazzCash | Disbursement APIs: Generic v3.3, IBFT v2.0, CNIC v2.0 | Scribd copies describe the APIs | Account setup + API integration + encrypted payout request (AES-128-CBC, MPIN); Title Fetch verifies mobile/IBAN before funds move | Recipient CNIC + MSISDN required for CNIC product | **Unverified** — Scribd copies are not official | Request current spec from JazzCash corporate; sandbox access |
+| Easypaisa | Bulk Disbursement API | Non-public; released on merchant onboarding | Credentials issued after corporate approval | Merchant must supply CNIC, NTN, bank account | **Unverified** — no public developer portal | Corporate contact required |
+| 1LINK | Open API Gateway (16 APIs in sandbox, per 1LINK site) | Primary path for IBFT-style bank transfers | Sandbox + certification catalogue | Bank-grade KYC via sponsor bank | **Unverified** — need sandbox access | Sponsor bank relationship |
+| NayaPay | Business account: payment approvals, invoices, payment links, bank transfers, Raast QR | Not confirmed as a public disbursement API | Account-based | Standard business KYC | **Unverified** | Confirm bulk-disbursement capability |
+| Raast | SBP's instant retail payment service | Rails used by most providers above | Through the sponsor PSO/PSP/bank; no direct consumer API | Per sponsor | n/a | Not a direct integration target |
+
+### Voucher-as-discount path (recommended launch default)
+At launch, cashback and referral rewards are issued as **merchant-redeemable vouchers** (app-owned Shopify discount codes, per P00-A01 § 5), not as outbound money to the customer. Kiyumoo's ledger records the reimbursement payable to the merchant and settles through the same commission mechanism in reverse. This:
+- Keeps Kiyumoo off regulated payout rails at launch.
+- Matches `docs/BUSINESS_RULES.md` "voucher subject to provider/legal approval".
+- Defers JazzCash/Easypaisa/bank payout integrations to a later phase gated on PSO/PSP partnership.
+
+Bank/JazzCash/Easypaisa payouts remain **configurable** in the wallet data model (per `docs/BUSINESS_RULES.md`), but the launch-day customer path is voucher-only unless founder decides otherwise.
+
+### OTP (B-PAY-02) — pointer
+OTP is a separate integration and is addressed in P00-A04. It is not a payout concern.
+
+### Payment/payout blockers
+- B-PAY-01 Unverified: regulatory classification, partner selection, KYC/limits/fees. Recommended launch default is **voucher-only** to defer the question.
+- B-RULE-10 Ambiguous: legal entity is on the critical path for every route in both matrices above.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| JazzCash corporate / sandbox access | Not held |
+| Easypaisa corporate / sandbox access | Not held |
+| 1LINK sandbox + certification | Not held |
+| Safepay / PayFast merchant account | Not held |
+| Kiyumoo bank account | Depends on B-RULE-10 |
+
+---
+
+## OTP, push, AI, search, hosting, deep links
+Pending tasks P00-A04..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
