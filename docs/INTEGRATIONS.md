@@ -117,5 +117,56 @@ B-SHOP-01..07 remain **Unverified** pending Codex independent review against off
 
 ---
 
-## Couriers, payments, OTP, push, AI, search, hosting, deep links
-Pending tasks P00-A02..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## Courier matrix (P00-A02, draft)
+Drafted by Claude 2026-12-13. **Not yet independently verified by Codex, and no provider contacted.** Every "Access" value marked "merchant contact required" means Kiyumoo cannot proceed past paper design for that provider until the founder (or a designated merchant partner) secures API credentials and the current integration guide from the provider.
+
+### Overall finding
+Pakistani couriers do not publish open developer portals the way global carriers do. Every provider in the launch list requires a direct merchant arrangement before API access is granted; third-party multi-courier aggregators (TrackingMore, AfterShip, 17TRACK, Track123) expose unified tracking but are **not** substitutes for a native booking/webhook integration.
+
+Brand-owned accounts (per `docs/LOGISTICS.md`) means each brand's merchant onboarding supplies its own credentials; Kiyumoo's adapter layer must accept per-brand credential sets and must not centralize courier credentials under a platform account.
+
+### Material rebrand (new blocker)
+**Call Courier → PostEx**: public tracking on Call Courier's site redirects to PostEx. Treat Call Courier as effectively consolidated into PostEx until primary confirmation from either entity. Logged as **B-COUR-NEW-01** in BLOCKERS. This does not change the approved launch scope; it changes the provider count. Founder decision needed on whether to list Call Courier separately or drop it from the launch list.
+
+### Provider matrix
+
+| Code | Provider | Access to API | Auth | Booking | Tracking | Webhooks | COD remit | Return API | Sandbox | Primary source | Open questions |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B-COUR-01 | PostEx | Merchant API via merchant account; integration guide circulates as v4.x PDF (unofficial copies on Scribd) | Token in header | Yes (COD-focused merchant API) | Yes (tracking number lookup) | **Unconfirmed** — vendor aggregators claim webhooks; PostEx's own webhook offering not documented in public sources | Partial (merchant portal) | Via cancellation; no dedicated return API confirmed | Unverified | [PostEx merchant guide (unofficial copy)](https://www.scribd.com/document/709743090/PostEx-COD-API-Integration-Guide-V4-1-9-1); community SDK [softechies/pk-courier-sdk](https://github.com/softechies/pk-courier-sdk) | Does PostEx emit its own status webhooks, or must Kiyumoo poll? Is there a return API? Current official guide URL? |
+| B-COUR-02 | TCS | Primary PDF user guide published by TCS; separate sandbox host | Credentials provided per account | Create Booking | GetDynamicTrackDetail | **Advertised** on TCS Express developer page (REST + sandbox + webhooks) but documentation portal not located in search | Via COD account configuration | Booking Reverse endpoint exists | Yes — devconnect host documented | [TCS COD API User Guide v1.0 (PDF)](https://envio.tcscourier.com/COD-API-UserManual.pdf); [TCS Express developer page](https://tcsexpress.com.pk/) | Does the generic Business API cover non-COD shipments? Current PDF version? Access to webhook subscription config? |
+| B-COUR-03 | Leopards (LCS) | Merchant request via LCS eCommerce (ecom.leopardscourier.com) | API Key + API password | `POST merchantapi.leopardscourier.com/api/bookPacket/format/json/` (per third-party integration guide) | Yes | **Documented webhook callbacks on status changes** (per third-party integration guide; verify with official PDF) | COD remittance tracked via LCS eCommerce portal, not API | Not confirmed | Not confirmed | [WooCommerce TCS+LCS integration guide (secondary)](https://muhammadasad.com.pk/tcs-leopard-woocommerce-integration/); community wrapper [developifynet/leopardscod-php](https://github.com/developifynet/leopardscod-php) | Request current LCS API PDF directly from Leopards; confirm webhook payload schema and retry contract |
+| B-COUR-04 | Trax | Merchant contact required; no public developer docs located | Merchant credentials | Via per-merchant API; schema not public | Advertised via Trax; third-party aggregators also offer tracking | Not confirmed | Not confirmed | Not confirmed | Not accessible | [AfterShip Trax carrier page](https://carriers.aftership.com/trax-pk) (secondary) | Does Trax publish an official API guide? What is the correct contact path for merchant API onboarding? |
+| B-COUR-05 | M&P (Muller & Phipps / MNP) | Separate COD API credentials issued by M&P, distinct from portal login | Username / password / account number | Yes (COD API) | Yes | Not confirmed | COD via API account | Not confirmed | Not confirmed | [ShipOps M&P help page](https://shipops.app/couriers/mnp/) (secondary); [Shopify M&P app listing](https://apps.shopify.com/mnp-courier-pakistan/reviews) (secondary) | Official M&P API documentation URL; webhook availability; non-COD shipments |
+| B-COUR-06 | BlueEx | Starter guide references downloadable API docs supporting XML and JSON | Not confirmed | Yes (per starter guide) | Yes | Not confirmed | Not confirmed | Not confirmed | Not accessible | [blueEX Starter Guide (unofficial copy)](https://www.scribd.com/document/731304670/Starter-Guide) | Current official developer portal URL; request credentials and current PDF; confirm webhook availability |
+| B-COUR-07 | Call Courier | **Public tracking redirects to PostEx** — treat as consolidated into PostEx pending confirmation | n/a | n/a | Via PostEx | n/a | n/a | n/a | n/a | [17TRACK Call Courier page](https://www.17track.net/en/carriers/callcourier) (secondary) | Confirm with Call Courier or PostEx whether Call Courier accounts and APIs still exist independently |
+
+### Adapter capability model (proposal, not approved)
+Per `docs/LOGISTICS.md` adapters expose: auth, book, cancel (where supported), track, webhook (where supported), ETA (where provider sends), GPS (where provider sends), COD status, return request. Each adapter must declare capability flags and fall back to the provider's official tracking link when a capability is absent. Polling cadence (15–30 min general, 5–15 min when out-for-delivery) is for providers without webhooks. Kiyumoo never guesses an ambiguous carrier (`docs/LOGISTICS.md`).
+
+### Status mapping
+Every provider's native status wording must map to the canonical set in `docs/LOGISTICS.md` (placed → delivered → return path, plus hold/lost/damaged). Mapping tables will live alongside each adapter in Phase 13. Phase 00 only records the need for them.
+
+### Reconciliation
+For providers without webhooks (Trax, M&P, BlueEx until confirmed, PostEx until confirmed): daily reconciliation job pulls each active shipment's status via tracking API and writes diffs to the status timeline. Backoff on rate limits and preserve manual-refresh capability per `docs/LOGISTICS.md`.
+
+### Sandbox evidence status
+| Provider | Credentials held | Sandbox account | Transcript |
+|---|---|---|---|
+| PostEx | No | No | Not run |
+| TCS | No | No | Not run |
+| Leopards | No | No | Not run |
+| Trax | No | No | Not run |
+| M&P | No | No | Not run |
+| BlueEx | No | No | Not run |
+| Call Courier | n/a (pending consolidation decision) | n/a | n/a |
+
+Codex cannot produce transcripts until the founder (or a brand partner) secures merchant accounts with each provider. Phase 05–13 scope depends on this.
+
+### Courier blockers
+- B-COUR-01..07 remain **Unverified** — API access, webhook availability, return and COD specifics are not confirmed from primary sources for any of the seven.
+- **B-COUR-NEW-01 Call Courier / PostEx consolidation** — founder decision needed.
+
+---
+
+## Payments, OTP, push, AI, search, hosting, deep links
+Pending tasks P00-A03..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.

@@ -41,6 +41,26 @@
   - **Codex:** independently verify each cited URL is current (watch for API version changes and 2026 enforcement dates), confirm the attribution plan against Checkout Kit v4 behavior, and extend B-SHOP-06 with the review-import source analysis. Record findings in `project/REVIEW_QUEUE.md` and update `docs/INTEGRATIONS.md` in place.
   - **Founder:** authorize creation of a Shopify Partner account and development store so sandbox transcripts can be produced in Phase 05.
 
+## 2026-12-13 — Claude — P00-A02
+- Task: Pakistani courier API matrix (draft).
+- Scope: Researched public sources for PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier. Produced a seven-row matrix in `docs/INTEGRATIONS.md` with access path, auth, booking/tracking/webhook/COD/return capability, sandbox status, primary source URL and open questions per provider. Flagged **Call Courier → PostEx consolidation** as a new blocker (B-COUR-NEW-01). Documented adapter capability model, status-mapping requirement, reconciliation cadence for providers without webhooks, and sandbox-credential status (none held).
+- Files changed:
+  - `docs/INTEGRATIONS.md` (courier matrix section)
+  - `project/BLOCKERS.md` (added B-COUR-NEW-01 and refined B-COUR-01..07)
+  - `project/TASKS.md` (P00-A02 status)
+  - `project/HANDOFF.md` (this entry)
+- Commit SHA: pending (worktree `claude/p00-a02-courier-matrix`).
+- Tests run: none (documentation only).
+- External evidence: TCS COD API user guide PDF (primary); all other providers via secondary sources (community SDKs, aggregator pages, third-party integration guides). No merchant credentials held.
+- Limitations:
+  - No provider was contacted. Every row needs a direct merchant arrangement before API access.
+  - TCS is the only provider with an identifiable primary-source PDF; the others' current PDFs circulate privately per merchant.
+  - Webhook availability is unconfirmed for every provider except Leopards (secondary source).
+  - Call Courier consolidation needs primary confirmation.
+- Next action and owner:
+  - **Founder:** confirm Call Courier status with the provider; authorize outreach to each of the six active couriers for merchant onboarding and current integration PDFs. Nominate a brand partner (or Kiyumoo-held account) to anchor sandbox testing.
+  - **Codex:** independently verify each cited URL is current, extend each row with webhook payload schemas as PDFs arrive, and prepare an adapter capability-flag schema draft for Phase 13.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
