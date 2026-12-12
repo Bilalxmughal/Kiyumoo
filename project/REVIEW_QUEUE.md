@@ -33,6 +33,9 @@ Scope: once B-RULE-10 legal entity decision lands, produce a consolidated Apple 
 ## P00-C01 Database schema draft — ready for Codex verification
 Scope: spot-check tenant-isolation statements per module; verify financial invariants (journals balanced, idempotency keys on retriable mutations, integer minor units, immutable snapshots); verify index set against admin/merchant dashboard queries in `docs/ADMIN.md` and `docs/MERCHANT.md`; propose partitioning triggers for `tracking_events`, `analytics_events`, `ad_events`, `audit_logs`, `journal_lines`; produce an ERD diagram artifact from this spec.
 
+## P00-C02 API contract — ready for Codex verification
+Scope: review finance/security-critical endpoints — (1) checkout attribution flow: `POST /checkout/sessions` token issuance and `orders/create` webhook token verification; (2) merchant PII masking in `/merchant/orders/:id` responses; (3) idempotency key coverage completeness; (4) admin role-check and RLS alignment; (5) webhook HMAC verification path in NestJS guard before inbox write; (6) rate limits adequacy for Pakistan mobile traffic pattern; (7) confirm `/v1/logistics/*` can be internally gated to service-role with no JWT path exposed.
+
 ## Template
 ```
 ## <date> — <task ID>

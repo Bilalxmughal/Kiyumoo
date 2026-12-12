@@ -26,7 +26,7 @@ ID format `P{phase}-{seq}`. All Phase 00 subtasks are documentation/verification
 | ID | Task | Owner | Dependency | Acceptance | Status |
 |---|---|---|---|---|---|
 | P00-C01 | Finalize `docs/DATABASE_SCHEMA.md` into an ERD with exact columns, keys, indexes, retention, tenant scope, RLS deny-by-default policy — proposal only, review in Phase 03. | Claude drafted 2026-12-13 | P00-B01 relevant rules | Draft ERD committed, Codex spot-checks tenant isolation statements | Draft committed — eleven modules, column-level tables, RLS policy summary, indices, retention, open questions tied to B-RULE-02/03/06/07 and B-ENG-02 |
-| P00-C02 | Finalize `docs/API_SPECIFICATION.md` endpoint groups, DTO conventions, pagination/error envelope, idempotency rules — proposal only. | Claude | P00-A01 attribution proof | Draft contract committed, Codex reviews finance/security endpoints | Pending |
+| P00-C02 | Finalize `docs/API_SPECIFICATION.md` endpoint groups, DTO conventions, pagination/error envelope, idempotency rules — proposal only. | Claude drafted 2026-12-13 | P00-A01 attribution proof | Draft contract committed, Codex reviews finance/security endpoints | Draft committed — 15 endpoint groups, error envelope, cursor pagination, idempotency rules, rate limits, security requirements, DTO conventions |
 | P00-C03 | Document secrets policy and `.env.example` schema (no real secrets committed). | Claude | B-ENG-05 | Policy file + example file paths listed | Pending |
 
 ### Track D — Design and references

@@ -200,6 +200,18 @@
   - **Codex:** independent review — spot-check tenant isolation claims against each RLS summary, verify financial invariants (journal debit=credit, idempotency keys on retriable mutations, integer minor units everywhere), confirm index set against the dashboard/reporting read patterns in `docs/ADMIN.md`.
   - **Founder:** answer B-RULE-02 (partial shipment), B-RULE-03 (cashback reversal), B-RULE-06 (reward release conditions default), B-RULE-07 (retention) so the schema's placeholder values can be locked.
 
+## 2026-12-13 — Claude — P00-C02
+- Task: API contract blueprint draft.
+- Scope: Expanded `docs/API_SPECIFICATION.md` from a stub into a full endpoint blueprint with 15 endpoint groups (Auth, Profile/Addresses, Brands, Products/Catalogue, Search, Cart, Checkout, Orders, Tracking, Wishlist/Alerts, Rewards/Wallet, Referrals/Affiliates, Support, Merchant, Admin, Webhooks, CMS/Marketing, Logistics internal). Defined: base conventions (versioning, auth, pagination, idempotency, rate limits, CORS, locale, currency), error envelope with `code`/`message`/`details`/`requestId`, DTO conventions (class-validator, no floats for money, ISO 8601 timestamps, UUID strings), idempotency rules per mutation type, rate limits by tier, security requirements (HMAC webhooks, merchant `brand_id` from JWT, attribution token signing). Key design decisions: catalogue sync via Shopify webhooks (not direct POST); Typesense search proxied server-side; payout disabled at launch; `/v1/logistics/*` internal/service-role only.
+- Files changed: `docs/API_SPECIFICATION.md`, `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry), `REVIEW_QUEUE.md`, `PROGRESS.md`, `docs/CHANGELOG.md`.
+- Commit SHA: pending.
+- Tests run: none.
+- External evidence: none required (internal spec document).
+- Limitations: Not an OpenAPI YAML/JSON spec; generated from NestJS DTOs in Phase 03. Courier webhook HMAC header names need confirmation when sandbox credentials available (P00-A02). Attribution token signing scheme needs P00-A01 Shopify sandbox confirmation.
+- Next action and owner:
+  - **Codex:** review finance/security endpoints — verify attribution flow, merchant PII masking, idempotency key coverage, admin role checks.
+  - **Founder:** no decisions needed from this task specifically; B-ENG-03 unblocked by this draft.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>

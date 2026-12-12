@@ -33,3 +33,5 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 
 - P00-A09 + P00-A10 merged into `main` as 12a9875 (PR #10).
 - P00-C01 database schema column-level draft committed. Eleven modules with per-table columns, conventions (UUIDs/timestamps/integer minor units/RLS/idempotency), index set, retention, open questions tied to B-RULE-02/03/06/07.
+- P00-C01 merged into `main` as 295b78e (PR #11).
+- P00-C02 API contract blueprint draft committed. Fifteen endpoint groups, error envelope, cursor pagination, idempotency rules, rate limits by tier, security requirements, DTO conventions.
