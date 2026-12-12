@@ -224,6 +224,43 @@
   - **Codex:** configure `gitleaks` pre-commit hook and GitHub Actions CI step in Phase 01; create root `.env.example` from schema in this doc when monorepo is set up.
   - **Founder:** no decisions needed. All values in .env.example are placeholders.
 
+## 2026-12-13 — Claude — P00-E01 + P00-E02 + P00-E03
+- Task: Repo hygiene files, agent workflow doc, Codex kickoff handoff.
+- Scope:
+  - **P00-E01:** `.editorconfig` (UTF-8/LF/2-space universal), `.gitattributes` (LF enforcement, binary declarations, `pnpm-lock.yaml` as binary), `CODEOWNERS` (founder on all; specific overrides for BUSINESS_RULES, DECISIONS, SECRETS_POLICY, LAUNCH, MASTER_PLAN, ROADMAP, .env.example, CI workflows, project/ dir, CLAUDE.md), `.github/pull_request_template.md` (checklist-driven including finance/security review gate), `.github/ISSUE_TEMPLATE/` (bug_report.yml, task.yml, config.yml), `docs/COMMIT_CONVENTION.md` (Conventional Commits reference with types, scopes, branch naming, co-authorship footer rules).
+  - **P00-E02:** `project/WORKFLOW.md` — agent workflow reference: role/authority table, task lifecycle, worktree/branch workflow, shared state file owners, task assignment format, handoff entry schema, review entry schema, evidence rules, scope guardrails, Phase 00 exit gate, parallel work rules.
+  - **P00-E03:** This handoff entry + Codex kickoff section below.
+- Files changed: `.editorconfig`, `.gitattributes`, `CODEOWNERS`, `.github/pull_request_template.md`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/ISSUE_TEMPLATE/task.yml`, `.github/ISSUE_TEMPLATE/config.yml`, `docs/COMMIT_CONVENTION.md`, `project/WORKFLOW.md`, `project/TASKS.md`, `project/BLOCKERS.md`, `project/HANDOFF.md` (this entry), `project/REVIEW_QUEUE.md`, `project/PROGRESS.md`, `docs/CHANGELOG.md`.
+- Commit SHA: pending.
+- Tests run: none.
+- Known limitations: `CODEOWNERS` lists `@Bilalxmughal` as the GitHub username — confirm this matches the actual GitHub account. CI workflows (`/.github/workflows/`) referenced in CODEOWNERS but not yet created; that is a Phase 01 deliverable. `pnpm-lock.yaml` marked as binary in .gitattributes to skip diff noise; reconsider if the team needs readable lockfile diffs.
+- Next action and owner: **Codex** — review WORKFLOW.md for gaps vs AGENT_PROTOCOL.md; flag any inconsistency; then proceed with assigned Phase 00 Codex tasks.
+
+## Codex kickoff (P00-E03)
+Codex is assigned the following Phase 00 tasks. All are documentation/verification — no production code.
+
+### P00 Codex assignments
+| ID | Task | Acceptance |
+|---|---|---|
+| P00-A01-verify | Independently verify P00-A01 Shopify dossier (`docs/INTEGRATIONS.md` §Shopify) against current official Shopify docs. Flag any stale URLs, changed scope requirements, or attribution mechanism gaps. | REVIEW_QUEUE entry with findings |
+| P00-A02-verify | Independently verify P00-A02 courier matrix against public docs for PostEx, TCS, Leopards, Trax, M&P, BlueEx. Flag capability claims without public evidence. | REVIEW_QUEUE entry |
+| P00-A03-verify | Verify P00-A03 payments/payouts section. Confirm SBP PSO/PSP regulatory summary against published SBP regulations. | REVIEW_QUEUE entry |
+| P00-A06-sandbox | Once OpenAI key is provided: run `text-embedding-3-small` with `dimensions=1024` on 5 sample product titles + descriptions; verify vector dimension output. Record output excerpt in a file at `evidence/P00-A06-embedding-test.txt`. | Evidence file committed |
+| P00-A07-verify | Verify Typesense Cloud 3-node HA cluster plan: confirm 4GB/4vCPU node availability in Mumbai region from Typesense Cloud docs; confirm `vector(1024)` HNSW index support. | REVIEW_QUEUE entry |
+| P00-C01-verify | Review `docs/DATABASE_SCHEMA.md` per REVIEW_QUEUE entry — tenant isolation, financial invariants, index set, partitioning proposal. | REVIEW_QUEUE entry with disposition |
+| P00-C02-verify | Review `docs/API_SPECIFICATION.md` per REVIEW_QUEUE entry — attribution flow, merchant PII masking, idempotency coverage, admin role-check/RLS alignment, webhook HMAC guard, rate limit adequacy, logistics service-role gating. | REVIEW_QUEUE entry with disposition |
+| P00-C03-verify | Verify `.env.example` variable list in `docs/SECRETS_POLICY.md` against all integration plans; plan `.gitleaks.toml` config file (Phase 01). | REVIEW_QUEUE entry |
+| P00-E01-verify | Review `project/WORKFLOW.md` for gaps vs `project/AGENT_PROTOCOL.md`; flag inconsistencies. | REVIEW_QUEUE entry |
+| P00-A10-checklist | Once B-RULE-10 (legal entity) is decided: produce a consolidated Apple Developer Program + Google Play Console + Shopify Partner enrollment checklist in `docs/ENROLLMENT_CHECKLIST.md` with owners, target dates, documents required, and status fields. | Checklist file committed |
+
+### Rules for all Codex tasks
+- No production code, no live API calls, no account creation.
+- All findings go in `project/REVIEW_QUEUE.md` as new entries.
+- All evidence files go in `evidence/` directory (create if absent).
+- Commit on `codex/<task-id>-<slug>` branch; open PR to main; Claude reviews.
+- When sandbox evidence requires a real key: note "pending key" and record what test you would run; do not fabricate output.
+- Do not modify `docs/BUSINESS_RULES.md`, `docs/DECISIONS.md`, or `CODEOWNERS` without Claude review.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>

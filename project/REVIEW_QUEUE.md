@@ -39,6 +39,9 @@ Scope: review finance/security-critical endpoints — (1) checkout attribution f
 ## P00-C03 Secrets policy — ready for Codex verification
 Scope: (1) confirm variable list in `.env.example` schema is complete against all integration plans (P00-A01..A09) — flag any missing provider keys; (2) verify no real-looking values exist anywhere in the draft; (3) plan the `gitleaks` config file (`.gitleaks.toml`) for Phase 01, noting any custom rules needed for Pakistan-specific provider key patterns; (4) confirm `EXPO_PUBLIC_*` / `NEXT_PUBLIC_*` prefix rules match Expo SDK and Next.js conventions current as of their latest versions.
 
+## P00-E01/E02 Repo hygiene + workflow doc — ready for Codex verification
+Scope: (1) review `project/WORKFLOW.md` for any gaps or contradictions vs `project/AGENT_PROTOCOL.md`; (2) confirm `CODEOWNERS` GitHub username `@Bilalxmughal` matches the actual GitHub account slug; (3) confirm `.gitattributes` LF enforcement is correct for pnpm monorepo on Windows; (4) confirm PR template checklist covers all mandatory review gates per AGENT_PROTOCOL.md.
+
 ## Template
 ```
 ## <date> — <task ID>

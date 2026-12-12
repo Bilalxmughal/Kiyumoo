@@ -1,0 +1,25 @@
+# CODEOWNERS — requires review from designated owner before merge
+# GitHub username: @Bilalxmughal (founder)
+# When Claude/Codex agents open PRs the founder reviews via GitHub.
+
+# Catch-all: founder reviews everything by default
+* @Bilalxmughal
+
+# Business rules and decisions — always founder
+docs/BUSINESS_RULES.md @Bilalxmughal
+docs/DECISIONS.md @Bilalxmughal
+docs/LAUNCH.md @Bilalxmughal
+
+# Secrets and security policy — always founder
+docs/SECRETS_POLICY.md @Bilalxmughal
+.env.example @Bilalxmughal
+.github/workflows/ @Bilalxmughal
+
+# Financial and legal docs — always founder
+docs/MASTER_PLAN.md @Bilalxmughal
+docs/ROADMAP.md @Bilalxmughal
+
+# Project coordination files — Claude as Head of Project
+# (GitHub requires a valid GitHub user; founder reviews as fallback)
+project/ @Bilalxmughal
+CLAUDE.md @Bilalxmughal

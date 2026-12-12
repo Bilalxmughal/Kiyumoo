@@ -38,9 +38,9 @@ ID format `P{phase}-{seq}`. All Phase 00 subtasks are documentation/verification
 ### Track E — Repo and workflow setup (no application code)
 | ID | Task | Owner | Dependency | Acceptance | Status |
 |---|---|---|---|---|---|
-| P00-E01 | Repo hygiene: `.editorconfig`, `.gitattributes`, LICENSE (founder-chosen), CODEOWNERS, PR template, issue templates, commit convention doc. | Claude drafts; Codex reviews | Founder: LICENSE choice | Files present; CI checks defined on paper | Pending |
-| P00-E02 | Agent workflow doc: task lifecycle, handoff schema, review checklist, worktree conventions, conventional commits, branch protection intent. | Claude | None | File in `project/` reviewed by Codex | Pending |
-| P00-E03 | Codex kickoff handoff: assignments, acceptance tests, review mandates. | Claude writes to `project/HANDOFF.md` | P00-E02 | Entry present | Pending |
+| P00-E01 | Repo hygiene: `.editorconfig`, `.gitattributes`, LICENSE (founder-chosen), CODEOWNERS, PR template, issue templates, commit convention doc. | Claude drafted 2026-12-13 | Founder: LICENSE choice (still pending) | Files present; CI checks defined on paper | Draft committed — .editorconfig, .gitattributes, CODEOWNERS, PR template, bug/task issue templates, docs/COMMIT_CONVENTION.md. LICENSE pending founder choice. |
+| P00-E02 | Agent workflow doc: task lifecycle, handoff schema, review checklist, worktree conventions, conventional commits, branch protection intent. | Claude drafted 2026-12-13 | None | File in `project/` reviewed by Codex | Draft committed — project/WORKFLOW.md |
+| P00-E03 | Codex kickoff handoff: assignments, acceptance tests, review mandates. | Claude drafted 2026-12-13 | P00-E02 | Entry present | Done — HANDOFF.md Codex kickoff section with 10 assigned tasks and rules |
 
 ### Phase 00 exit gate
 - All Track A items have an evidence record (URL + version/date + sandbox test result or explicit "not accessible" with owner/action) in `docs/INTEGRATIONS.md`.

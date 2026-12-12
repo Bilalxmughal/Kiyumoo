@@ -36,4 +36,8 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - P00-C01 merged into `main` as 295b78e (PR #11).
 - P00-C02 API contract blueprint draft committed. Fifteen endpoint groups, error envelope, cursor pagination, idempotency rules, rate limits by tier, security requirements, DTO conventions.
 - P00-C02 merged into `main` as 30747de (PR #12).
-- P00-C03 secrets policy + .env.example schema drafted. `docs/SECRETS_POLICY.md` created with policy, storage/rotation table, environment matrix, agent rules, incident response, and full .env.example variable list with placeholders. All Track C drafts complete.
+- P00-C03 secrets policy + .env.example schema drafted.
+- P00-C03 merged into `main` as a682ed5 (PR #13).
+- P00-E01 repo hygiene files drafted: .editorconfig, .gitattributes, CODEOWNERS, .github PR + issue templates, docs/COMMIT_CONVENTION.md. LICENSE pending founder choice.
+- P00-E02 agent workflow doc drafted: project/WORKFLOW.md with role/authority table, task lifecycle, branch workflow, shared state file owners, evidence rules, Phase 00 exit gate.
+- P00-E03 Codex kickoff handoff written: 10 assigned tasks with acceptance criteria and operating rules. `docs/SECRETS_POLICY.md` created with policy, storage/rotation table, environment matrix, agent rules, incident response, and full .env.example variable list with placeholders. All Track C drafts complete.
