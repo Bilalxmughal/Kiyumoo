@@ -10,3 +10,5 @@
 
 ## 2026-12-13 (continued)
 - P00-A01 Shopify dossier draft committed. Eleven sections cover distribution, sales-channel and marketplace eligibility, Protected Customer Data, Checkout Kit v4 and order attribution, app-owned discounts, Billing vs App Pricing, review import, mandatory GDPR webhooks, GraphQL API migration and 2026 security mandates. Ready for Codex independent verification. Sandbox transcripts pending Partner-account access.
+- P00-A01 merged into `main` as 07c10df (PR #2).
+- P00-A02 courier matrix draft committed. Seven-row matrix for PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier with access, auth, booking/tracking/webhook/COD/return columns and primary source per row. Flagged new blocker B-COUR-NEW-01 (Call Courier → PostEx consolidation). No merchant credentials held yet; founder outreach required before Codex sandbox evidence.

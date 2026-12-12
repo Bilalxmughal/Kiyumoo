@@ -9,7 +9,8 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 - B-SHOP-05 Shopify Billing API applicability: whether Kiyumoo can charge merchants for subscription/usage inside the embedded app, or must bill out-of-band; also whether platform commission can be collected via Shopify Billing at all.
 - B-SHOP-06 Shopify review import legality and attribution requirements per merchant consent and original source.
 - B-SHOP-07 Uninstall / data deletion webhooks and compliance with Shopify GDPR mandatory webhooks.
-- B-COUR-01..07 Per-courier contract and API access, credential ownership, booking/tracking/webhook, rate limits, ETA, GPS, COD, returns: PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier.
+- B-COUR-01..07 Per-courier contract and API access, credential ownership, booking/tracking/webhook, rate limits, ETA, GPS, COD, returns: PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier. Draft matrix in `docs/INTEGRATIONS.md`; all seven still Unverified.
+- B-COUR-NEW-01 **Call Courier appears to have consolidated into PostEx** (public tracking redirects to PostEx). Founder decision needed on whether Call Courier is a separate launch provider or drops off the list. Does not change approved scope rule ("all supported couriers at launch, subject to API contracts").
 - B-PAY-01 Payout providers (bank transfer, JazzCash, Easypaisa) KYC, limits, fees, settlement, regulated classification (PSO/PSP vs money-remitter), legal review.
 - B-PAY-02 OTP provider separate from marketing SMS (credentials, cost, sandbox, delivery rate in Pakistan).
 - B-PUSH-01 FCM credentials; APNs certificate/key via Apple Developer account.
