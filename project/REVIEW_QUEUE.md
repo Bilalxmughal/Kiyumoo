@@ -15,6 +15,9 @@ Scope: validate PTA sender ID requirements against the primary PTA source; confi
 ## P00-A05 Push + developer accounts — ready for Codex verification
 Scope: verify current Play Console closed-testing requirements from primary source; confirm Expo SDK's FCM HTTP v1 target version; propose exact APNs JWT cache + rotation cadence; sanity-check the Apple/Google parallel-enrollment plan for Phase 24 readiness.
 
+## P00-A06 AI providers — ready for Codex verification
+Scope: verify OpenAI and Google data-controls primary pages (ZDR eligibility, residency), run an embedding-quality micro-benchmark on a representative catalogue slice once keys land, propose a cost-telemetry dashboard spec, confirm Vertex AI grounding-with-Google-Search 3-day log cannot be disabled.
+
 ## Template
 ```
 ## <date> — <task ID>

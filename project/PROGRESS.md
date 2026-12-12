@@ -18,3 +18,5 @@
 - P00-A04 OTP provider shortlist draft committed. Sinch primary candidate (direct Jazz connection per secondary), Infobip alternative, Firebase as client-side option, Twilio ruled out on cost (~US$0.47/SMS to Pakistan). PTA sender ID registration needs legal entity (B-RULE-10); email/password remains first-class fallback per approved scope.
 - P00-A04 merged into `main` as 487a977 (PR #5).
 - P00-A05 push + developer accounts draft committed. FCM v1 OAuth-token path and APNs token-based .p8 flow documented; Apple and Google org enrollment hard-dependent on B-RULE-10 + D-U-N-S Number; buffer ≥4 weeks into Phase 24 for Apple review.
+- P00-A05 merged into `main` as a72f8b9 (PR #6).
+- P00-A06 AI providers draft committed. Workload-to-provider mapping (OpenAI embeddings / moderation / categorization; Vertex AI for multimodal + long-context / support), no-PII-in-prompts default, ZDR pursued only when PII unavoidable, embedding-dimension recommendation OpenAI small @ 1024d (B-ENG-04).

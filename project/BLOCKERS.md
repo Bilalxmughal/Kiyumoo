@@ -16,7 +16,7 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 - B-PUSH-01 FCM v1 (OAuth-token sender, Admin SDK) + APNs token-based .p8 — technical path documented in `docs/INTEGRATIONS.md`; credentials pending B-APPSTORE-01/02 and Firebase project provisioning.
 - B-APPSTORE-01 Apple Developer Program enrollment — requires B-RULE-10 legal entity + D-U-N-S Number (name match strict; no DBAs); build ≥4 week buffer per 2026 forum reports.
 - B-APPSTORE-02 Google Play Console organization — requires B-RULE-10 + D-U-N-S Number via payments profile + Search Console-verified website (kiyumoo.com).
-- B-AI-01 OpenAI and Gemini (and any secondary provider) commercial accounts, budget caps, data retention/residency settings, sandbox evidence for product categorization/search/moderation.
+- B-AI-01 OpenAI and Gemini (and any secondary provider) commercial accounts, budget caps, data retention/residency settings, sandbox evidence for product categorization/search/moderation. Draft in `docs/INTEGRATIONS.md` splits workloads across providers; recommends OpenAI embeddings small @ 1024d + Vertex AI for image workloads + OpenAI free moderation API. ZDR pursued only for workloads with unavoidable PII. All provider accounts and DPAs depend on B-RULE-10.
 - B-SEARCH-01 Typesense Cloud plan selection, region, vector dimension compatibility with chosen embedding model.
 - B-HOST-01 Vercel, Railway, Supabase, managed Redis, Cloudflare — regional availability for Pakistan audience, cost envelope, RPO/RTO, PITR plan, vendor lock risk.
 - B-LINK-01 Deep link / attribution SDK selection (e.g. Branch, AppsFlyer, Firebase Dynamic Links sunset) and consent handling.

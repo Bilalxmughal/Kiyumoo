@@ -113,6 +113,22 @@
   - **Founder:** confirm B-RULE-10 so D-U-N-S name match can be done cleanly; register `kiyumoo.com` if not yet done (needed for Play Console verified-website step).
   - **Codex:** verify current Play Console testing requirements, confirm Expo SDK's FCM v1 target on the planned SDK version, propose exact credential-rotation cadence.
 
+## 2026-12-13 — Claude — P00-A06
+- Task: AI provider plan (draft).
+- Scope: Mapped Kiyumoo's AI workloads to primary + fallback providers (OpenAI embeddings / moderation / categorization; Gemini via Vertex AI for multimodal + long-context / support assistant). Documented data-governance posture: no PII in prompts by default, ZDR pursued only for workloads with unavoidable PII, Vertex residency + no-training paid tier for image workloads. Documented budgets/keys/flags posture (server-only keys, per-environment projects, cost telemetry). Recommended OpenAI `text-embedding-3-small` @ 1024d as starting dimension (B-ENG-04).
+- Files changed:
+  - `docs/INTEGRATIONS.md` (AI section)
+  - `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry)
+- Commit SHA: pending (worktree `claude/p00-a06-ai-providers`).
+- Tests run: none.
+- External evidence: OpenAI moderation primary docs; retention/ZDR/residency notes from secondary sources pending direct primary verification.
+- Limitations:
+  - No DPA signed; both depend on B-RULE-10.
+  - Embedding-dimension recommendation is a proposal pending engineering signoff.
+- Next action and owner:
+  - **Founder + engineering:** signoff embedding-dimension choice; authorize OpenAI + Vertex AI dev accounts with budget caps.
+  - **Codex:** verify OpenAI and Google primary data-controls pages, run embedding-quality micro-benchmark on a sample catalogue once keys land, propose observability dashboard for AI cost telemetry.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>

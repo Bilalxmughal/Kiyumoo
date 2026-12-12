@@ -342,5 +342,58 @@ Per `docs/SECURITY.md`:
 
 ---
 
-## AI, search, hosting, deep links
-Pending tasks P00-A06..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## AI providers (P00-A06, draft)
+Drafted by Claude 2026-12-13. **No accounts created.** `docs/ARCHITECTURE.md` mandates multi-provider AI (OpenAI, Gemini, others) for search / image / category / recommendations / support / blog / moderation / fraud / insights, with server keys, budgets, flags, and human review for sensitive decisions.
+
+### Provider roles (proposed, not approved)
+| Workload | Primary | Fallback / alternative | Rationale |
+|---|---|---|---|
+| Text embeddings (search + recommendation + semantic brand/product index) | OpenAI `text-embedding-3-small` or `-large` (Matryoshka truncation) | Voyage 4-lite | Cheapest tier (~$0.02 / M tokens); large tier available for high-recall catalogue. Vector dim choice drives pgvector + Typesense schema (B-SEARCH-01). |
+| Image embeddings (image search + visual similarity) | Google Gemini multimodal (Vertex AI) | OpenAI multimodal; local CLIP as last-resort fallback | Vertex residency controls and no-training default on paid tier are the clearest contract for image data. |
+| Product categorization (Shopify taxonomy → Kiyumoo taxonomy, see `docs/MERCHANT.md`) | OpenAI (structured output) | Gemini | Determinism via JSON schema; low enough token volume to pay for -large if quality demands it. |
+| Natural-language search intent extraction | Gemini (long-context, cheaper) | OpenAI | Price per million tokens on long user queries. |
+| Moderation (user reviews, blog, chat uploads, image moderation) | OpenAI `omni-moderation-latest` (free, text+image) | Gemini Safety ratings | Moderation API is **free**, text+image, CSAM path separate; aligns with `docs/SECURITY.md` UGC moderation rule. |
+| AI support assistant (`docs/ADMIN.md`) | Gemini (cost per long chat) | OpenAI | Price + retrieval-augmented pattern; human escalation always available. |
+| Fraud insights (not autonomous decisions) | Either | n/a | Human review before material action per `docs/BUSINESS_RULES.md`. |
+
+### Data governance posture (critical)
+- **No PII in prompts by default.** Kiyumoo's prompt builders strip customer name/address/phone/email unless the workflow explicitly needs them, and in those cases the workflow runs on a Vertex AI region with no-training default and a signed DPA. This matches `docs/SECURITY.md` and Shopify Protected Customer Data Level 2 posture (P00-A01 § 3).
+- **OpenAI:** Default is no training on API data, 30-day abuse-monitoring retention. **Zero Data Retention (ZDR) is approval-based** and excludes several endpoints (Files, vector stores, Batch, Assistants, Conversations, Code Interpreter). ZDR is **not** a launch pre-requisite if prompts carry no PII, but should be pursued for workloads that can't avoid PII (support, moderation of user-content with identifying info).
+- **Gemini:** Vertex AI paid tier does not train on prompts by default; abuse-monitoring logs retained ≈55 days. Residency control via region selection (US / EU / Global). Grounding-with-Google-Search feature keeps 3-day query logs and cannot be turned off — avoid for PII workloads. Gemini free developer API (AI Studio) can be used for training **outside EEA/CH/UK** — avoid entirely for Kiyumoo.
+- **Human review for sensitive decisions** — enforce for fraud, moderation suspensions, maker-checker adjustments per `docs/BUSINESS_RULES.md` and `docs/SECURITY.md`.
+
+### Budgets, keys, flags
+- Server-side only; no API keys in mobile or website bundles.
+- One project/service-account per environment (dev/staging/prod) with separate budget caps.
+- Budget alerts at 50 / 80 / 100% of monthly cap; feature flags (`docs/ARCHITECTURE.md`) kill-switch each workload.
+- Observability: token-count + latency + success per workload per provider, routed to Sentry + first-party analytics.
+- Cost telemetry per tenant for merchant-attributable usage (support, recommendation surfaces).
+
+### Open questions
+- **B-ENG-04 Embedding model + vector dimension:** choose between OpenAI small (1536) truncated to 512/768/1024 vs OpenAI large (3072) truncated. Decision drives pgvector column type and Typesense collection schema. Recommendation: start with OpenAI small @ 1024d for both search and recommendations; re-embed later if recall is insufficient. **Pending founder/engineering signoff.**
+- **Vertex AI DPA signature:** required before image moderation of user uploads. B-RULE-10 dependency.
+- **Prompt and output logging:** retention of prompts/responses in Kiyumoo's own database for debugging vs privacy — propose 30-day retention of hashed content + full content only for flagged interactions.
+
+### Sources
+- [OpenAI Moderation (omni) — developers.openai.com](https://developers.openai.com/api/docs/guides/moderation) (read 2026-12-13)
+- [OpenAI omni-moderation-latest model card](https://developers.openai.com/api/docs/models/omni-moderation-latest) (read 2026-12-13)
+- Secondary: ZDR and retention discussions above. Primary OpenAI/Google data-controls pages pending direct review during Codex verification.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| OpenAI org account (dev) | Not created |
+| Gemini / Vertex AI project (dev) | Not created |
+| DPA (OpenAI) | Pending B-RULE-10 |
+| DPA (Google) | Pending B-RULE-10 |
+| Embedding-model benchmark on sample catalogue | Not run |
+| Moderation sweep on sample reviews | Not run |
+
+### AI blockers
+- **B-AI-01** Unverified — provider accounts, budgets, DPAs, residency — all pending B-RULE-10 and founder budget approval.
+- **B-ENG-04** Embedding model / vector dimension — recommendation above; founder/engineering signoff pending.
+
+---
+
+## Search (P00-A07), hosting (P00-A08), deep links (P00-A09), app-store enrollment plan (P00-A10)
+Pending tasks. No evidence recorded yet. Each will receive its own section with the same evidence rule.
