@@ -35,3 +35,5 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - P00-C01 database schema column-level draft committed. Eleven modules with per-table columns, conventions (UUIDs/timestamps/integer minor units/RLS/idempotency), index set, retention, open questions tied to B-RULE-02/03/06/07.
 - P00-C01 merged into `main` as 295b78e (PR #11).
 - P00-C02 API contract blueprint draft committed. Fifteen endpoint groups, error envelope, cursor pagination, idempotency rules, rate limits by tier, security requirements, DTO conventions.
+- P00-C02 merged into `main` as 30747de (PR #12).
+- P00-C03 secrets policy + .env.example schema drafted. `docs/SECRETS_POLICY.md` created with policy, storage/rotation table, environment matrix, agent rules, incident response, and full .env.example variable list with placeholders. All Track C drafts complete.

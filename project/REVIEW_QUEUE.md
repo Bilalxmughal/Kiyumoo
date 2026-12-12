@@ -36,6 +36,9 @@ Scope: spot-check tenant-isolation statements per module; verify financial invar
 ## P00-C02 API contract — ready for Codex verification
 Scope: review finance/security-critical endpoints — (1) checkout attribution flow: `POST /checkout/sessions` token issuance and `orders/create` webhook token verification; (2) merchant PII masking in `/merchant/orders/:id` responses; (3) idempotency key coverage completeness; (4) admin role-check and RLS alignment; (5) webhook HMAC verification path in NestJS guard before inbox write; (6) rate limits adequacy for Pakistan mobile traffic pattern; (7) confirm `/v1/logistics/*` can be internally gated to service-role with no JWT path exposed.
 
+## P00-C03 Secrets policy — ready for Codex verification
+Scope: (1) confirm variable list in `.env.example` schema is complete against all integration plans (P00-A01..A09) — flag any missing provider keys; (2) verify no real-looking values exist anywhere in the draft; (3) plan the `gitleaks` config file (`.gitleaks.toml`) for Phase 01, noting any custom rules needed for Pakistan-specific provider key patterns; (4) confirm `EXPO_PUBLIC_*` / `NEXT_PUBLIC_*` prefix rules match Expo SDK and Next.js conventions current as of their latest versions.
+
 ## Template
 ```
 ## <date> — <task ID>
