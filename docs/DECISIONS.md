@@ -37,14 +37,46 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 **Decision:** Organization account already exists under **Black Drivo Pvt Ltd**.
 **Action items:** Set developer display name to "Kiyumoo" in Play Console. Register kiyumoo.com domain and verify in Google Search Console (required for Play Console verified website).
 
-## Open decisions requested of founder (summary; full list in BLOCKERS.md)
-- B-RULE-01 Merchant NTN/bank information — required or optional; documents vs form fields.
-- B-RULE-02 Partial shipment commission recognition — approve item-level delivered-quantity recognition.
-- B-RULE-03 Cashback reversal policy after release.
-- B-RULE-04 Default platform commission rate and category overrides.
-- B-RULE-05 Affiliate commercial defaults.
-- B-RULE-06 Reward release conditions — commission-received requirement optional/mandatory.
-- B-RULE-07 Account deletion vs lawful financial retention periods.
-- B-RULE-08 OTP delivery method given SMS marketing disabled.
-- B-RULE-09 Multi-brand bag UX when one brand's checkout is unavailable.
+### B-RULE-04 — Platform commission rate (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Default commission **10%** on all categories. Category-level overrides deferred to Phase 02.
+**Rationale:** Competitive with Daraz (8–15%); acceptable to merchants; sustainable for platform.
+**Affects:** `commission_rules` table default row, merchant onboarding agreement template.
+
+### B-RULE-01 — Merchant KYC (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** NTN **optional at signup**, **mandatory before first payout**. Bank account details required before first payout. Form fields only at launch (no document uploads); uploads deferred to Phase 02.
+**Rationale:** Reduces onboarding friction; compliance enforced at payout gate.
+**Affects:** `merchants` table nullable NTN/bank fields; payout eligibility check.
+
+### B-RULE-02 — Partial shipment commission recognition (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** **Item-level delivered-quantity recognition** approved. Commission on a shipment line item is recognised when that item is delivered, not when the full order is delivered.
+**Affects:** `commission_snapshots` trigger logic, finance ledger journal entries.
+
+### B-RULE-03 — Cashback reversal policy (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Cashback may be clawed back from wallet within **30 days** of release, capped at the original cashback amount. After 30 days: write-off; no further clawback.
+**Triggers:** Fraud confirmed, chargeback received, order cancelled post-release.
+**Affects:** `wallet_transactions` reversal logic, fraud-review workflow.
+
+### B-RULE-05 — Affiliate commercial defaults (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Affiliate earns **5% commission** on referred order value. Minimum payout threshold **Rs 500**. No tax deduction at source at launch — withholding applicability (SRO 1487) to be reviewed with counsel before Phase 15 payout launch.
+**Affects:** `affiliate_commissions` table, payout eligibility query.
+
+### B-RULE-06 — Reward release conditions (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Cashback releases only when ALL of: order delivered + return window passed + no active dispute + **Kiyumoo has received commission from merchant**. Commission-received is mandatory.
+**Rationale:** Prevents releasing cashback on funds Kiyumoo has not yet collected.
+**Affects:** `rewards` release job condition set.
+
+### B-RULE-07 — Data retention periods (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Financial records (orders, invoices, ledger entries, commission records): **7 years**. Non-financial records (user activity logs, search history, sessions): **2 years**. Basis: Income Tax Ordinance 2001 minimum 6 years; 7 years adds safety margin.
+**Affects:** `system.retention_policies` table, scheduled purge jobs.
+
+### B-RULE-08 — OTP consent copy (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Consent copy approved as: *"We'll send a one-time code to verify your number."* SMS OTP for authentication is separate from marketing SMS — no additional marketing consent required for OTP.
+**Affects:** Onboarding/login screen copy, PTA sender ID registration scope.
+
+### B-RULE-09 — Multi-brand checkout failure UX (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** **Option B** — if one brand's Shopify checkout is unavailable mid-flow, allow other brands' checkout to proceed; show failed brand as "try again later" with retry option.
+**Rationale:** Better UX; avoids blocking a full cart over one brand's transient failure.
+**Affects:** Checkout orchestration logic, cart UI error states.
+
+## Open decisions (pending)
 - LICENSE choice for the repository.

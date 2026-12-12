@@ -21,17 +21,17 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 - B-HOST-01 Vercel, Railway, Supabase, managed Redis, Cloudflare — regional availability for Pakistan audience, cost envelope, RPO/RTO, PITR plan, vendor lock risk. Draft in `docs/INTEGRATIONS.md` targets AWS Mumbai (ap-south-1) co-location for Supabase + Vercel `bom1` + Upstash Mumbai; proposes replacing Railway (no India region) with Fly.io Mumbai for API + workers; proposes RPO/RTO per system. Open items: Supabase backup-location policy; final workers host; Cloudflare tier.
 - B-LINK-01 Deep link / attribution SDK selection and consent handling. Firebase Dynamic Links shut down 2025-08-25 (no longer an option). Draft in `docs/INTEGRATIONS.md` recommends a **minimal launch layer** (native Universal Links + App Links + Software Mansion Detour for deferred deep linking) with migration to Branch or AppsFlyer OneLink only when marketing spend justifies the cost; free Branch tier (≤10k MAU) covers Kiyumoo's year-1 target. Dependency: kiyumoo.com domain registration.
 
-## Business rule decisions (Ambiguous)
-- B-RULE-01 Merchant NTN/bank information: capture as optional or required? Document uploads mandatory or interpreted? Founder confirm.
-- B-RULE-02 Partial shipment commission recognition: adopt proposed item-level delivered-quantity recognition? Founder confirm.
-- B-RULE-03 Cashback reversal policy after release (fraud discovered post-release, chargeback, etc.): refund/reversal rules not approved. Founder confirm.
-- B-RULE-04 Default platform commission rate and per-category overrides: no numeric default set. Founder confirm.
-- B-RULE-05 Affiliate commercial defaults: rates, eligibility, payout minimums, tax treatment, withdrawal limits.
-- B-RULE-06 Reward release default conditions (delivered + paid + return window passed + fraud clear + no dispute): commission-received requirement optional vs mandatory. Founder confirm.
-- B-RULE-07 Account deletion vs lawful financial retention: concrete retention periods per record class.
-- B-RULE-08 OTP method given SMS marketing disabled: SMS OTP is still SMS — confirm provider path and consent copy.
-- B-RULE-09 Multi-brand bag UX when brands require separate Shopify checkout sessions: fallback when a brand's checkout is unavailable mid-flow.
-- B-RULE-10 Legal entity — **RESOLVED 2026-12-13**: **Techboot Pvt Ltd**, Pakistan (existing SECP entity). DUNS under Black Drivo Pvt Ltd cannot be reused — new DUNS for Techboot Pvt Ltd must be requested (2–4 weeks). After DUNS: Apple Developer, Google Play Console, Shopify Partner, gateway, PTA sender ID.
+## Business rule decisions (ALL RESOLVED 2026-12-13)
+- B-RULE-01 — **RESOLVED**: NTN optional at signup, mandatory before first payout. Form fields only; no uploads at launch.
+- B-RULE-02 — **RESOLVED**: Item-level delivered-quantity commission recognition approved.
+- B-RULE-03 — **RESOLVED**: 30-day clawback window, capped at original cashback amount; write-off after 30 days.
+- B-RULE-04 — **RESOLVED**: Default commission 10%. Category overrides deferred to Phase 02.
+- B-RULE-05 — **RESOLVED**: Affiliate 5%, minimum payout Rs 500, no TDS at launch.
+- B-RULE-06 — **RESOLVED**: Commission-received is mandatory condition for cashback release.
+- B-RULE-07 — **RESOLVED**: Financial records 7 years, non-financial 2 years.
+- B-RULE-08 — **RESOLVED**: OTP consent copy approved. SMS OTP separate from marketing SMS.
+- B-RULE-09 — **RESOLVED**: Option B — failed brand shows "try again later"; other brands proceed.
+- B-RULE-10 — **RESOLVED**: Techboot Pvt Ltd, Pakistan. New DUNS required for Techboot (Black Drivo DUNS not reusable).
 
 ## Engineering defaults (Proposed)
 - B-ENG-01 Hosting split (Vercel/Railway/Supabase) pending cost/load review per DEPLOYMENT.md.
