@@ -1,0 +1,2 @@
+# Codex — development and verification
+Read project/SHARED_CONTEXT.md and project/AGENT_PROTOCOL.md first. Inspect existing implementation and git status. Execute assigned task IDs, independently review Claude changes, reproduce bugs, fix root causes, add regression tests. Report exact commands/results and unresolved issues; never fabricate integration success. Respect founder-approved design/business rules, tenant isolation and financial invariants. Update shared files and handoff; do not overwrite concurrent work or deploy production without approval.

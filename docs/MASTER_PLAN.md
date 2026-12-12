@@ -1,0 +1,8 @@
+# Master development plan
+Build Android/iOS shopping, Shopify embedded merchant app, React/Vite admin, Next.js marketing site, NestJS API and workers in one pnpm/Turborepo repository. No web checkout. Approved reputable brands only; invitation/application and approval. All eligible products auto-publish. Shopify first; WooCommerce/custom adapters later. Merchant owns checkout, payment, fulfillment and courier accounts. Multi-brand bag, separate checkout per brand. Commission earned on delivery, retained after post-delivery refund. Cashback and referral wallet separate from merchant payment. Sponsored ads and affiliate program at launch.
+## Execution gates
+Phase 00 must validate Shopify sales channel eligibility, protected customer data, attribution, discount permissions, checkout SDK, billing rules, courier contracts/APIs and regulated payout requirements before dependent implementation. Do not equate approval of scope with external approval. Record evidence in BLOCKERS.md and INTEGRATIONS.md. Build in phases in ROADMAP.md; public launch requires all approved launch capabilities or explicit founder-approved exceptions. No fake production integrations.
+## Targets
+50+ launch brands; 100 at 3 months, 250 at 6 months, 500 first year; 100k downloads, 50k registered, 20k MAU, 10k monthly orders, rating 4.5+, delivery success 90%+. Long-term design: 1k brands, 5m products, 1m accounts, 100k DAU, 50k daily orders, 20+ couriers. Targets not guarantees.
+## Scope index
+PRODUCT_REQUIREMENTS.md, MOBILE.md, MERCHANT.md, ADMIN.md, LOGISTICS.md, BUSINESS_RULES.md, MARKETING.md, ARCHITECTURE.md, DATABASE_SCHEMA.md, API_SPECIFICATION.md, SECURITY.md, TESTING.md, DEPLOYMENT.md, ROADMAP.md and LAUNCH.md form the baseline.

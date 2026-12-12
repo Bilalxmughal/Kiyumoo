@@ -1,0 +1,2 @@
+# Shared context
+Read README, MASTER_PLAN, PRODUCT_REQUIREMENTS, DESIGN_SYSTEM, BUSINESS_RULES, ROADMAP, TASKS, BLOCKERS, DECISIONS and AGENT_PROTOCOL before work. Approved requirements override agent preferences. Founder final authority; Claude head; Codex implementation and independent review. Current state: requirements baseline only, no code or external verification. Update task, handoff, progress and decisions after each session.
