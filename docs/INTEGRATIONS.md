@@ -282,5 +282,65 @@ Drafted by Claude 2026-12-13. **No provider contacted. No sender ID applied for.
 
 ---
 
-## Push, AI, search, hosting, deep links
-Pending tasks P00-A05..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## Push notifications and app-store developer accounts (P00-A05, draft)
+Drafted by Claude 2026-12-13. **No credentials provisioned. No enrollments submitted.**
+
+### FCM (Android + cross-platform wrapper)
+- **Finding:** Legacy FCM HTTP/XMPP APIs were cut off 2023-06-20 and shut down from 2024-07-22. Current path is **FCM HTTP v1** at `https://fcm.googleapis.com/v1/projects/<project-id>/messages:send` using **OAuth 2.0 access tokens** (not server keys). Payload schema is restructured with per-platform (`android`, `apns`, `webpush`) blocks. Admin SDKs generate the OAuth token automatically. Device Groups and some InstanceId server APIs continue to deprecate through 2027.
+- **Implication for Kiyumoo:** NestJS workers use the Firebase Admin SDK for Node (server-side) via a service-account JSON; the mobile app registers device tokens via Expo's push module, which already targets FCM v1 upstream. Token storage follows `docs/SECURITY.md` encryption rules. Per-platform blocks mean the sender layer in the `notifications` package needs separate Android / iOS / web templates even when the business event is one.
+- **Open questions:**
+  - Confirm Expo's `expo-notifications` setup targets FCM v1 for Android builds on Kiyumoo's Expo SDK of choice.
+  - Firebase project layout: separate dev / staging / prod projects per `docs/DEPLOYMENT.md`.
+- **Sources:**
+  - [Migrate from legacy FCM APIs to HTTP v1 — firebase.google.com](https://firebase.google.com/docs/cloud-messaging/migrate-v1) (read 2026-12-13)
+
+### APNs (iOS)
+- **Finding:** Apple's recommended path is **token-based (.p8) authentication** over HTTP/2 to `api.push.apple.com`. Required identifiers: Team ID, Bundle ID, Signing Key ID, `.p8` signing key. The `.p8` key is long-lived; the JWTs it signs are short-lived (≈1h) and must be regenerated on a recurring schedule on the sender. A single key can authenticate pushes across multiple bundle IDs under the same Team. `BadEnvironmentKeyInToken`, `InvalidProviderToken`, `TopicDisallowed` are the most common failure modes.
+- **Implication for Kiyumoo:** Encrypted secret storage per `docs/SECURITY.md` with explicit rotation policy. Sender layer caches short JWTs in memory with a safe expiry buffer. Sandbox vs production endpoints are selected per environment, not per build.
+- **Open questions:**
+  - Decide whether to send through the Firebase Admin SDK's `apns` block (one sender for Android and iOS) or a dedicated APNs client — former is simpler, latter avoids Firebase as a single point of failure.
+  - Live Activities, Communication Notifications, time-sensitive interruption levels — defer to Phase 19.
+- **Sources:**
+  - [Establishing a token-based connection to APNs — developer.apple.com](https://developer.apple.com/documentation/usernotifications/establishing-a-token-based-connection-to-apns) (read 2026-12-13)
+
+### Apple Developer Program (organization enrollment)
+- **Finding:** Organization enrollment requires a **D-U-N-S Number**, a verified legal entity name (no DBAs / fictitious names / trade names / branches), a work email on the organization's domain, two-factor-authenticated Apple Account, and the enroller must have legal authority to bind the organization. Apple advises up to 2 business days for D-U-N-S data to sync from D&B before applying. 2026 forum reports describe org enrollments stuck in processing for 2–4+ weeks.
+- **Implication for Kiyumoo:** Depends on **B-RULE-10 legal entity**. The D-U-N-S Number can be requested before incorporation is complete but Apple's name match is strict, so do not request the D-U-N-S until the legal entity name is final. Build a buffer of **≥4 weeks** into the Phase 24 external-approvals plan.
+- **Sources:**
+  - [D-U-N-S Number — developer.apple.com](https://developer.apple.com/support/D-U-N-S/) (read 2026-12-13)
+  - [Enrollment — developer.apple.com](https://developer.apple.com/support/enrollment/) (read 2026-12-13)
+
+### Google Play Console (organization)
+- **Finding:** Play Console organization accounts require (a) D-U-N-S Number via a linked **payments profile**; Google will not grant exemptions, (b) a **verified website** linked through Search Console, (c) current organization legal name/address matching D&B. A single organization can create multiple developer accounts under one D-U-N-S Number. Google's current closed-testing minimum tester count was not confirmed from primary sources (third-party claims about 12/14 or 20 testers are unverified); check Play Console Help directly before Phase 24 planning.
+- **Implication for Kiyumoo:** Same B-RULE-10 dependency as Apple. The verified-website step aligns naturally with `kiyumoo.com` (listed as "future" in `docs/DEPLOYMENT.md`) — register domain early. Play Console organization verification flow runs independently of Apple's, so start both in parallel once the legal entity is final.
+- **Sources:**
+  - [Verifying your Play Console developer account for organizations (PDF) — play.google.com](https://play.google.com/console/about/static/pdf/Verifying_your_Play_Console_developer_account_for_organizations.pdf) (read 2026-12-13)
+  - [Verify developer identity — support.google.com](https://support.google.com/googleplay/android-developer/answer/13628312) (read 2026-12-13)
+
+### Combined launch-gate timeline (rough, not approved)
+Serialize legal entity (B-RULE-10) → DUNS → Apple org enrollment (≈4w buffer) + Play Console org verification (parallel) → Shopify Partner org application → App Store review per Phase 24. Starting these only after code-complete is a mistake; they are started **well before** Phase 24 and tracked in `docs/INTEGRATIONS.md` from Phase 05.
+
+### Credentials and ownership
+Per `docs/SECURITY.md`:
+- Firebase service-account JSON (one per environment) — encrypted secret store; rotation policy documented in P00-C03.
+- APNs `.p8` signing key — encrypted secret store; team-wide access limited to platform owners.
+- Apple and Google developer accounts — owned by the Kiyumoo legal entity, admin-controlled 2FA; no personal founder email as the only recovery route.
+
+### Push blockers
+- **B-PUSH-01** FCM / APNs — technical path is clear; credentials pending.
+- **B-APPSTORE-01** Apple enrollment — hard-dependent on B-RULE-10.
+- **B-APPSTORE-02** Google Play enrollment — hard-dependent on B-RULE-10.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| Firebase project (dev) | Not created |
+| APNs .p8 key | Not generated |
+| Apple Developer org enrollment | Not started (needs B-RULE-10 + D-U-N-S) |
+| Google Play Console org account | Not started (needs B-RULE-10 + D-U-N-S + verified website) |
+| D-U-N-S Number | Not requested |
+
+---
+
+## AI, search, hosting, deep links
+Pending tasks P00-A06..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
