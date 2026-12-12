@@ -61,6 +61,25 @@
   - **Founder:** confirm Call Courier status with the provider; authorize outreach to each of the six active couriers for merchant onboarding and current integration PDFs. Nominate a brand partner (or Kiyumoo-held account) to anchor sandbox testing.
   - **Codex:** independently verify each cited URL is current, extend each row with webhook payload schemas as PDFs arrive, and prepare an adapter capability-flag schema draft for Phase 13.
 
+## 2026-12-13 — Claude — P00-A03
+- Task: Pakistani payments / payouts feasibility (draft).
+- Scope: Researched SBP PSO/PSP and EMI regulatory posture, JazzCash Disbursement APIs (Generic v3.3, IBFT v2.0, CNIC v2.0), Easypaisa Bulk Disbursement, 1LINK Open API Gateway, NayaPay business accounts, Safepay and PayFast licensing status. Wrote a two-matrix section in `docs/INTEGRATIONS.md` separating merchant→platform (commission collection) and platform→customer (cashback/referral) legs. Recommended a **voucher-only launch default** that keeps Kiyumoo off regulated outbound-payout rails at launch while preserving the wallet data model's configurability.
+- Files changed:
+  - `docs/INTEGRATIONS.md` (payments / payouts section)
+  - `project/BLOCKERS.md` (B-PAY-01 refined with voucher-only recommendation)
+  - `project/TASKS.md` (P00-A03 status)
+  - `project/HANDOFF.md` (this entry)
+- Commit SHA: pending (worktree `claude/p00-a03-payments-payouts`).
+- Tests run: none (documentation only).
+- External evidence: SBP Payment Systems page, SBP PSO/PSP list PDF, SBP BPRD licensing handbook 2026 (primary); KPMG EMI brief, JazzCash/Easypaisa docs (secondary / Scribd copies).
+- Limitations:
+  - Not legal advice. Pakistani counsel review is required before a payout integration lands.
+  - No provider contacted. No credentials.
+  - Marketplace-specific SBP guidance from 2021 commentary is dated; current SBP position needs direct confirmation.
+- Next action and owner:
+  - **Founder + counsel:** confirm legal entity (B-RULE-10) and decide on voucher-only launch vs regulated payout at launch. Engage Pakistani counsel on PSO/PSP/EMI applicability.
+  - **Codex:** independently verify the SBP sources, confirm current PSO/PSP register still lists PayFast and Safepay, and extend with per-partner KYC checklists once the voucher-vs-payout decision is taken.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
