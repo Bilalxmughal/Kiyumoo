@@ -212,6 +212,18 @@
   - **Codex:** review finance/security endpoints — verify attribution flow, merchant PII masking, idempotency key coverage, admin role checks.
   - **Founder:** no decisions needed from this task specifically; B-ENG-03 unblocked by this draft.
 
+## 2026-12-13 — Claude — P00-C03
+- Task: Secrets policy + .env.example schema draft.
+- Scope: Created `docs/SECRETS_POLICY.md` covering: (1) definition of what counts as a secret, (2) what is safe to commit (placeholder strings, public anon keys, .env.example with placeholders), (3) storage/rotation table per secret type with Supabase Vault for per-tenant secrets and CI secrets for deployment, (4) three-environment matrix (local/staging/production), (5) pre-commit gate (`gitleaks` + GitHub Actions CI step), (6) agent rules (no real-looking values generated, no `.env.local` contents passed to external services, minimum privilege), (7) incident response (rotate → purge history → record). Embedded `.env.example` schema with all variables and placeholder values for all monorepo packages including per-app prefix rules (EXPO_PUBLIC_* bundled into binary, NEXT_PUBLIC_* bundled into client). Noted per-app override pattern for Turborepo env cascade.
+- Files changed: `docs/SECRETS_POLICY.md` (new), `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry), `REVIEW_QUEUE.md`, `PROGRESS.md`, `docs/CHANGELOG.md`.
+- Commit SHA: pending.
+- Tests run: none.
+- External evidence: none required.
+- Limitations: `.env.example` as a standalone file at monorepo root is a Phase 01 deliverable when the monorepo is bootstrapped; for now the schema lives embedded in the policy doc. Google Application Credentials mount strategy (service account JSON vs Workload Identity) and APNs `.p8` format (single-line vs file) deferred to Phase 05.
+- Next action and owner:
+  - **Codex:** configure `gitleaks` pre-commit hook and GitHub Actions CI step in Phase 01; create root `.env.example` from schema in this doc when monorepo is set up.
+  - **Founder:** no decisions needed. All values in .env.example are placeholders.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
