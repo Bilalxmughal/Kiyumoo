@@ -183,6 +183,23 @@
   - **Founder:** B-RULE-10 + domain registration.
   - **Codex:** once decided, produce enrollment checklist file (owners, dates, docs).
 
+## 2026-12-13 — Claude — P00-C01
+- Task: Database schema column-level draft.
+- Scope: Expanded `docs/DATABASE_SCHEMA.md` from a module-list stub into a draft blueprint with per-table columns for Identity, Merchant, Catalogue, Shopping, Orders, Logistics, Finance (double-entry ledger), Rewards, Marketing, Support, System; conventions (UUIDs, timestamps, money as integer minor units, soft delete rules, idempotency keys, external-ID scoping); initial index set; RLS policy summary (customer-owner default, brand-member for brand-scoped data, service-role for ledger/secrets/audit, public views for catalogue); retention (7 years placeholder pending B-RULE-07, Shopify `customers/redact` field-null behavior); explicit vector dimension 1024 per P00-A06/A07. Flagged open questions tied to B-RULE-02/03/06/07 and B-ENG-02.
+- Files changed:
+  - `docs/DATABASE_SCHEMA.md` (rewritten)
+  - `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry), `REVIEW_QUEUE.md`, `PROGRESS.md`, `docs/CHANGELOG.md`
+- Commit SHA: pending (worktree `claude/p00-c01-database-schema`).
+- Tests run: none.
+- External evidence: none required (internal spec document).
+- Limitations:
+  - Not an executable migration; Phase 03 writes `supabase/migrations/`.
+  - No ERD diagram; relational structure encoded via foreign-key references.
+  - Retention of 7 years is a placeholder pending founder/counsel confirmation (B-RULE-07).
+- Next action and owner:
+  - **Codex:** independent review — spot-check tenant isolation claims against each RLS summary, verify financial invariants (journal debit=credit, idempotency keys on retriable mutations, integer minor units everywhere), confirm index set against the dashboard/reporting read patterns in `docs/ADMIN.md`.
+  - **Founder:** answer B-RULE-02 (partial shipment), B-RULE-03 (cashback reversal), B-RULE-06 (reward release conditions default), B-RULE-07 (retention) so the schema's placeholder values can be locked.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
