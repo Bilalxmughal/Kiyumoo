@@ -14,17 +14,20 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 
 ## Founder decisions — Track B (B-RULE series)
 
-### B-RULE-10 — Legal entity (APPROVED 2026-12-13, Bilal Mughal)
-**Decision:** Legal entity is **Kiyumoo Pvt Ltd**, incorporated in **Pakistan**.
-**Rationale:** Founder confirmed.
-**Unblocked by this decision:** Apple Developer Program (org enrollment), Google Play Console (org), Shopify Partner account, PTA sender ID registration, bank account opening, payment gateway merchant account, D-U-N-S Number application, all DPAs with AI/OTP/push providers.
+### B-RULE-10 — Legal entity (APPROVED 2026-12-13, Bilal Mughal — updated same day)
+**Decision:** Legal entity is **Techboot Pvt Ltd**, incorporated in **Pakistan** (existing SECP-registered entity). No new incorporation needed.
+**Rationale:** Founder confirmed existing entity; avoids new SECP registration delay.
+**DUNS situation:** Existing DUNS is under **Black Drivo Pvt Ltd** — this cannot be used for Techboot Pvt Ltd (Apple requires exact name match). A **new D-U-N-S Number must be requested for Techboot Pvt Ltd** from Dun & Bradstreet. Allow 2–4 weeks.
+**Unblocked by this decision:** Apple Developer Program (org enrollment), Google Play Console (org), Shopify Partner account, PTA sender ID registration, bank account (if not already open under Techboot), payment gateway merchant account, all DPAs with AI/OTP/push providers.
 **Next actions:**
-- Founder: incorporate Kiyumoo Pvt Ltd (SECP registration).
-- Founder: apply for D-U-N-S Number (Dun & Bradstreet) under "Kiyumoo Pvt Ltd" — exact name match required for Apple.
-- Founder: open business bank account in entity name.
-- After SECP + DUNS: enroll Apple Developer Program (org), Google Play Console (org), Shopify Partner.
-- After bank account: apply for payment gateway (JazzCash Business / Easypaisa Business or preferred gateway).
-- After SECP: register PTA sender ID "KIYUMOO" under entity.
+- Founder: apply for D-U-N-S Number for **Techboot Pvt Ltd** at dnb.com/duns-number/get-a-duns.html — free, 2–4 weeks; expedited option available.
+- Founder: confirm business bank account exists under Techboot Pvt Ltd (or open one).
+- After DUNS: enroll Apple Developer Program (org) under Techboot Pvt Ltd.
+- After DUNS: enroll Google Play Console (org) under Techboot Pvt Ltd.
+- After DUNS: create Shopify Partner account under Techboot Pvt Ltd.
+- After SECP docs + bank: apply for payment gateway (JazzCash Business / Easypaisa Business).
+- After SECP docs: register PTA sender ID "KIYUMOO" under Techboot Pvt Ltd.
+**Note:** All public-facing branding remains "Kiyumoo" — Techboot Pvt Ltd is the behind-the-scenes legal entity on contracts and accounts.
 
 ## Open decisions requested of founder (summary; full list in BLOCKERS.md)
 - B-RULE-01 Merchant NTN/bank information — required or optional; documents vs form fields.

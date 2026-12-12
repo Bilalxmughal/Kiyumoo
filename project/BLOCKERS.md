@@ -31,7 +31,7 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 - B-RULE-07 Account deletion vs lawful financial retention: concrete retention periods per record class.
 - B-RULE-08 OTP method given SMS marketing disabled: SMS OTP is still SMS — confirm provider path and consent copy.
 - B-RULE-09 Multi-brand bag UX when brands require separate Shopify checkout sessions: fallback when a brand's checkout is unavailable mid-flow.
-- B-RULE-10 Legal entity — **RESOLVED 2026-12-13**: Kiyumoo Pvt Ltd, Pakistan. Next: SECP incorporation → DUNS → Apple/Google/Shopify Partner enrollment → bank → gateway → PTA sender ID.
+- B-RULE-10 Legal entity — **RESOLVED 2026-12-13**: **Techboot Pvt Ltd**, Pakistan (existing SECP entity). DUNS under Black Drivo Pvt Ltd cannot be reused — new DUNS for Techboot Pvt Ltd must be requested (2–4 weeks). After DUNS: Apple Developer, Google Play Console, Shopify Partner, gateway, PTA sender ID.
 
 ## Engineering defaults (Proposed)
 - B-ENG-01 Hosting split (Vercel/Railway/Supabase) pending cost/load review per DEPLOYMENT.md.
