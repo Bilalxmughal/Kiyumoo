@@ -97,6 +97,22 @@
   - **Founder:** confirm B-RULE-08 ("SMS OTP via managed verification provider; email/password remains first-class alternative"). Authorize outreach for Sinch and Infobip Pakistan quotes. Decide B-RULE-10 so PTA sender ID application can start.
   - **Codex:** independently verify PTA sender ID requirements against the primary PTA source, confirm Twilio current Pakistan pricing, and prepare a side-by-side cost model once at least one quote lands.
 
+## 2026-12-13 — Claude — P00-A05
+- Task: Push + developer-account plan (draft).
+- Scope: Documented FCM HTTP v1 migration status (legacy APIs retired 2024-07-22), APNs token-based authentication (.p8 flow, short-lived JWTs), Apple Developer Program organization enrollment requirements (D-U-N-S, legal entity, no DBAs, 2–4w+ processing per 2026 forum reports), Google Play Console organization verification (D-U-N-S via payments profile, Search Console–verified website). Called out the combined timeline so external-approval work starts well before Phase 24. Clarified credential ownership per `docs/SECURITY.md`.
+- Files changed:
+  - `docs/INTEGRATIONS.md` (push + developer-accounts section)
+  - `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry)
+- Commit SHA: pending (worktree `claude/p00-a05-push`).
+- Tests run: none.
+- External evidence: Firebase migration guide, Apple developer enrollment + D-U-N-S support pages, Google Play Console organization verification PDF and support article — all primary sources with 2026-12-13 read dates.
+- Limitations:
+  - Google Play closed-testing minimum tester count not confirmed from primary source.
+  - Apple processing-time figures are developer-forum claims, not official SLA.
+- Next action and owner:
+  - **Founder:** confirm B-RULE-10 so D-U-N-S name match can be done cleanly; register `kiyumoo.com` if not yet done (needed for Play Console verified-website step).
+  - **Codex:** verify current Play Console testing requirements, confirm Expo SDK's FCM v1 target on the planned SDK version, propose exact credential-rotation cadence.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>

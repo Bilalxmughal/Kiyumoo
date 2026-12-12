@@ -16,3 +16,5 @@
 - P00-A03 payments / payouts feasibility draft committed. Two matrices (commission collection, cashback payout) plus SBP regulatory posture and a recommended voucher-only launch default. Legal review and founder decision on legal entity (B-RULE-10) are the gating items.
 - P00-A03 merged into `main` as 64636df (PR #4).
 - P00-A04 OTP provider shortlist draft committed. Sinch primary candidate (direct Jazz connection per secondary), Infobip alternative, Firebase as client-side option, Twilio ruled out on cost (~US$0.47/SMS to Pakistan). PTA sender ID registration needs legal entity (B-RULE-10); email/password remains first-class fallback per approved scope.
+- P00-A04 merged into `main` as 487a977 (PR #5).
+- P00-A05 push + developer accounts draft committed. FCM v1 OAuth-token path and APNs token-based .p8 flow documented; Apple and Google org enrollment hard-dependent on B-RULE-10 + D-U-N-S Number; buffer ≥4 weeks into Phase 24 for Apple review.

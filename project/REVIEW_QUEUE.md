@@ -12,6 +12,9 @@
 ## P00-A04 OTP shortlist — ready for Codex verification
 Scope: validate PTA sender ID requirements against the primary PTA source; confirm current Pakistan SMS pricing for each candidate provider; verify Sinch's "exclusive Jazz partnership" claim is still accurate; prepare a side-by-side cost model once at least one Pakistan quote is obtained.
 
+## P00-A05 Push + developer accounts — ready for Codex verification
+Scope: verify current Play Console closed-testing requirements from primary source; confirm Expo SDK's FCM HTTP v1 target version; propose exact APNs JWT cache + rotation cadence; sanity-check the Apple/Google parallel-enrollment plan for Phase 24 readiness.
+
 ## Template
 ```
 ## <date> — <task ID>
