@@ -1,4 +1,9 @@
 # Decision register
+## Phase 00 exit approval (APPROVED 2026-12-13, Bilal Mughal)
+Phase 00 planning is complete. All B-RULE decisions resolved. All Claude-side docs drafted. Founder hereby approves Phase 00 and authorises Phase 01 to begin (monorepo scaffold, dev environment, Supabase project provisioning).
+
+---
+
 Approved (unchanged): curated marketplace, Pakistan/PKR/English, light Edafay design, Shopify first, merchant checkout, separate brand checkout, delivery commission retained after post-delivery refund, configurable rewards, all supported couriers, vendor support, React admin, Next website without shopping/login, monorepo, single permanent main, Claude head/Codex verification, phased beta, affiliate launch.
 
 Proposed engineering defaults (pending approval): Railway for Shopify/API/workers, exact schema/API finalized in Phase 03/04, item-level partial delivery commission recognition, CMS version restore/targeting.

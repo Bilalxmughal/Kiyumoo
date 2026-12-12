@@ -1,5 +1,5 @@
 # PROJECT STATE
-Phase: 00 (Documentation and feasibility) — **drafts complete; awaiting founder decisions and Codex verification**.
+Phase: 00 (Documentation and feasibility) — **COMPLETE. Founder approved 2026-12-13. Phase 01 authorised.**
 Implementation: none. Tests: none. External integrations verified: none (Codex verification queue populated).
 
 ## Owners
