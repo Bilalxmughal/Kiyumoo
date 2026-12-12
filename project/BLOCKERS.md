@@ -1,10 +1,53 @@
 # Open blockers and decisions
-- Shopify channel approval, protected data, attribution, checkout and discount/billing feasibility: unverified.
-- All courier APIs/contracts, live GPS and COD settlement availability: unverified.
-- Payout provider/legal review and wallet/voucher funding: unverified.
-- Merchant NTN/bank information versus document requirement: ambiguous; founder confirm.
-- Partial shipment commission recognition and cashback reversal after release: proposed, founder confirm.
-- Affiliate rates/eligibility, exact commission rates, budgets, tax treatment, withdrawal limits: configurable; commercial defaults pending.
-- Edafay source and Dribbble reference visual inspection: pending.
-- Hosting costs, load capacity, RPO/RTO, exact database/API contracts: pending engineering validation.
-- D15 smart courier intelligence not approved; future optional.
+Status values: Unverified (needs external evidence), Ambiguous (needs founder decision), Proposed (engineering default awaiting approval), Pending (scheduled work not yet started).
+
+## External integrations (Unverified)
+- B-SHOP-01 Shopify public sales channel distribution eligibility for Kiyumoo's model (multi-brand aggregator, separate per-brand checkout).
+- B-SHOP-02 Shopify Protected Customer Data: approval level required (L1/L2), field justifications, and privacy webhooks.
+- B-SHOP-03 Shopify checkout mechanism for attribution: confirm whether Checkout Sheet Kit, Mobile Buy SDK, Marketplace Kit or hosted web checkout is the sanctioned path; produce server-verifiable attribution proof (store + order ID round-trip via signed server token, not client-reported success).
+- B-SHOP-04 Shopify discount/price-rule permission for platform-funded discounts (cashback voucher reimbursement) applied on merchant storefront without violating sales-channel terms.
+- B-SHOP-05 Shopify Billing API applicability: whether Kiyumoo can charge merchants for subscription/usage inside the embedded app, or must bill out-of-band; also whether platform commission can be collected via Shopify Billing at all.
+- B-SHOP-06 Shopify review import legality and attribution requirements per merchant consent and original source.
+- B-SHOP-07 Uninstall / data deletion webhooks and compliance with Shopify GDPR mandatory webhooks.
+- B-COUR-01..07 Per-courier contract and API access, credential ownership, booking/tracking/webhook, rate limits, ETA, GPS, COD, returns: PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier.
+- B-PAY-01 Payout providers (bank transfer, JazzCash, Easypaisa) KYC, limits, fees, settlement, regulated classification (PSO/PSP vs money-remitter), legal review.
+- B-PAY-02 OTP provider separate from marketing SMS (credentials, cost, sandbox, delivery rate in Pakistan).
+- B-PUSH-01 FCM credentials; APNs certificate/key via Apple Developer account.
+- B-APPSTORE-01 Apple Developer Program enrollment (legal entity), App Store Review guidelines check for physical goods + rewards + external checkout.
+- B-APPSTORE-02 Google Play Console enrollment and Data Safety / target API level / closed testing requirements.
+- B-AI-01 OpenAI and Gemini (and any secondary provider) commercial accounts, budget caps, data retention/residency settings, sandbox evidence for product categorization/search/moderation.
+- B-SEARCH-01 Typesense Cloud plan selection, region, vector dimension compatibility with chosen embedding model.
+- B-HOST-01 Vercel, Railway, Supabase, managed Redis, Cloudflare — regional availability for Pakistan audience, cost envelope, RPO/RTO, PITR plan, vendor lock risk.
+- B-LINK-01 Deep link / attribution SDK selection (e.g. Branch, AppsFlyer, Firebase Dynamic Links sunset) and consent handling.
+
+## Business rule decisions (Ambiguous)
+- B-RULE-01 Merchant NTN/bank information: capture as optional or required? Document uploads mandatory or interpreted? Founder confirm.
+- B-RULE-02 Partial shipment commission recognition: adopt proposed item-level delivered-quantity recognition? Founder confirm.
+- B-RULE-03 Cashback reversal policy after release (fraud discovered post-release, chargeback, etc.): refund/reversal rules not approved. Founder confirm.
+- B-RULE-04 Default platform commission rate and per-category overrides: no numeric default set. Founder confirm.
+- B-RULE-05 Affiliate commercial defaults: rates, eligibility, payout minimums, tax treatment, withdrawal limits.
+- B-RULE-06 Reward release default conditions (delivered + paid + return window passed + fraud clear + no dispute): commission-received requirement optional vs mandatory. Founder confirm.
+- B-RULE-07 Account deletion vs lawful financial retention: concrete retention periods per record class.
+- B-RULE-08 OTP method given SMS marketing disabled: SMS OTP is still SMS — confirm provider path and consent copy.
+- B-RULE-09 Multi-brand bag UX when brands require separate Shopify checkout sessions: fallback when a brand's checkout is unavailable mid-flow.
+- B-RULE-10 Legal entity name and jurisdiction for contracts, payouts, app store listings, Shopify Partner account.
+
+## Engineering defaults (Proposed)
+- B-ENG-01 Hosting split (Vercel/Railway/Supabase) pending cost/load review per DEPLOYMENT.md.
+- B-ENG-02 Exact DATABASE_SCHEMA columns, indexes, retention, partition rules — to be finalized in Phase 03 before implementation.
+- B-ENG-03 API endpoint set, DTOs, pagination, error envelope — finalize contract before Phase 04.
+- B-ENG-04 Embedding model choice and vector dimension (affects pgvector schema + Typesense).
+- B-ENG-05 Secrets management (Supabase Vault vs Doppler vs provider-native), rotation policy, env boundary.
+- B-ENG-06 CMS version restore and targeting mechanism.
+- B-ENG-07 Observability stack details: Sentry project layout, OTel collector, log retention.
+
+## Design signoff (Pending)
+- B-DSGN-01 Visual inspection of the Edafay source referenced in DESIGN_SYSTEM.md — not available in this package.
+- B-DSGN-02 Visual inspection of the Dribbble layout reference URL — not in package.
+- B-DSGN-03 Final design tokens package (spacing scale confirmed; colors/typography pending signoff).
+
+## Out of launch scope
+- B-FUT-01 D15 smart courier intelligence (prediction/recommendation) — future optional, not Phase 00 scope.
+
+## Rule
+No blocker is "cleared" without explicit founder decision or sandboxed evidence recorded in `docs/INTEGRATIONS.md` and referenced here.
