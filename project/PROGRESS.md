@@ -30,3 +30,6 @@
 
 ### Phase 00 Track A status
 All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or queued, in the case of A10's consolidated checklist). Awaiting founder decisions on B-RULE-01..10 and dev-account provisioning before Codex independent verification can run with live sandboxes.
+
+- P00-A09 + P00-A10 merged into `main` as 12a9875 (PR #10).
+- P00-C01 database schema column-level draft committed. Eleven modules with per-table columns, conventions (UUIDs/timestamps/integer minor units/RLS/idempotency), index set, retention, open questions tied to B-RULE-02/03/06/07.

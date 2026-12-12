@@ -30,6 +30,9 @@ Scope: verify Software Mansion Detour is current-SDK-compatible with Kiyumoo's E
 ## P00-A10 Enrollment checklist — queued for Codex
 Scope: once B-RULE-10 legal entity decision lands, produce a consolidated Apple + Google (+ Shopify Partner) enrollment checklist with owners, target dates, document list, and status tracking fields.
 
+## P00-C01 Database schema draft — ready for Codex verification
+Scope: spot-check tenant-isolation statements per module; verify financial invariants (journals balanced, idempotency keys on retriable mutations, integer minor units, immutable snapshots); verify index set against admin/merchant dashboard queries in `docs/ADMIN.md` and `docs/MERCHANT.md`; propose partitioning triggers for `tracking_events`, `analytics_events`, `ad_events`, `audit_logs`, `journal_lines`; produce an ERD diagram artifact from this spec.
+
 ## Template
 ```
 ## <date> — <task ID>

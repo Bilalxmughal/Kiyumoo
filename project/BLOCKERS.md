@@ -35,7 +35,7 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 
 ## Engineering defaults (Proposed)
 - B-ENG-01 Hosting split (Vercel/Railway/Supabase) pending cost/load review per DEPLOYMENT.md.
-- B-ENG-02 Exact DATABASE_SCHEMA columns, indexes, retention, partition rules — to be finalized in Phase 03 before implementation.
+- B-ENG-02 Exact DATABASE_SCHEMA columns, indexes, retention, partition rules — column-level draft committed in `docs/DATABASE_SCHEMA.md` 2026-12-13 (P00-C01); awaiting Codex review and founder answers to B-RULE-02/03/06/07 before Phase 03 lifts.
 - B-ENG-03 API endpoint set, DTOs, pagination, error envelope — finalize contract before Phase 04.
 - B-ENG-04 Embedding model choice and vector dimension (affects pgvector schema + Typesense).
 - B-ENG-05 Secrets management (Supabase Vault vs Doppler vs provider-native), rotation policy, env boundary.

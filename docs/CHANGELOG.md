@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-13 — P00-C01 database schema (column-level draft): `docs/DATABASE_SCHEMA.md` rewritten from stub into blueprint with per-table columns, conventions, RLS summary, index set, retention, and open rule-dependent questions. Not an executable migration; Phase 03 writes migrations against it.
 - 2026-12-13 — P00-A09 deep link / attribution (draft) and P00-A10 app-store enrollment plan (folded into P00-A05). FDL ruled out; minimal launch layer (native Universal/App Links + Software Mansion Detour); paid attribution SDKs deferred to Phase 17. Phase 00 Track A drafts complete; awaiting founder decisions and dev accounts before sandbox verification.
 - 2026-12-13 — P00-A08 hosting evaluation (draft): target AWS Mumbai co-location (Supabase, Vercel bom1, Upstash); recommend Fly.io Mumbai for API+workers (Railway has no India region); per-system RPO/RTO proposal; ≈$500/mo launch baseline.
 - 2026-12-13 — P00-A07 Typesense Cloud (draft): 3-node HA at 4GB RAM / 4vCPU per node, 1024d vectors, SDN off at launch; hybrid-rank design, growth via Cloud Auto-Scaling; region co-decided with B-HOST-01.
