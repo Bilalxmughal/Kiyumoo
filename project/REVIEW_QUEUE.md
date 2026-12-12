@@ -24,6 +24,12 @@ Scope: verify current Cloud pricing against the interactive calculator once a re
 ## P00-A08 Hosting — ready for Codex verification
 Scope: verify Supabase Mumbai GA status and request a backup-location statement; verify Vercel `bom1` Pro feature set; produce a per-plan cost calculator reconciling Supabase + Vercel + workers host + Upstash + Typesense + Cloudflare + Sentry; validate the RPO/RTO proposal against `docs/DEPLOYMENT.md` and `docs/TESTING.md`.
 
+## P00-A09 Deep links — ready for Codex verification
+Scope: verify Software Mansion Detour is current-SDK-compatible with Kiyumoo's Expo SDK; draft `apple-app-site-association` and `assetlinks.json` templates once domain and bundle IDs exist; design the server-side `ref_token` endpoint and verification flow aligned with `docs/BUSINESS_RULES.md` referral rules; confirm Branch's current free-tier MAU cap and AppsFlyer's current Zero plan conversion allowance before Phase 17.
+
+## P00-A10 Enrollment checklist — queued for Codex
+Scope: once B-RULE-10 legal entity decision lands, produce a consolidated Apple + Google (+ Shopify Partner) enrollment checklist with owners, target dates, document list, and status tracking fields.
+
 ## Template
 ```
 ## <date> — <task ID>

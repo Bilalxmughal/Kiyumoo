@@ -543,5 +543,74 @@ AI costs (P00-A06), SMS costs (P00-A04), payout/gateway fees (P00-A03) and Apple
 
 ---
 
-## Deep links (P00-A09), app-store enrollment plan (P00-A10)
-Pending tasks. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## Deep links / attribution (P00-A09, draft)
+Drafted by Claude 2026-12-13. **No SDK integrated.** `docs/MARKETING.md` and `docs/PRODUCT_REQUIREMENTS.md` require smart links (installed app opens the right screen; store fallback; desktop QR), referral and install attribution, and consent handling.
+
+### Landscape
+- **Firebase Dynamic Links shut down 2025-08-25.** All previously issued FDL URLs now 404. Not an option.
+- **Native Universal Links (iOS) + App Links (Android)** open the installed app at the right screen and satisfy the "installed app opens" rule, but **cannot do deferred deep linking** (the "if-not-installed → install → open at that screen" flow). They also don't do install attribution.
+- **Third-party SDKs** (Branch, AppsFlyer OneLink, Adjust, Singular, Airbridge, Kochava) provide deferred deep links and install attribution — at the cost of adding a vendor SDK, data-sharing agreement and consent handling.
+- **Android** attribution via the Play Store Install Referrer API is reliable and SDK-free. **iOS** attribution has been degraded since ATT (IDFA opt-in ≈15–20%); honest options are probabilistic matching + SKAdNetwork, or clipboard-based attribution (SDK-dependent).
+
+### Candidates
+
+| Option | Deferred DL | Install attribution | Cost at launch (≈50k reg / 20k MAU) | SDK footprint | Consent surface |
+|---|---|---|---|---|---|
+| **Native Universal Links + App Links only** | **No** | Android Install Referrer API only; iOS none | $0 | Minimal (Expo built-in) | None beyond app privacy disclosures |
+| **Branch** | Yes | Yes | Self-serve free ≤10k MAU, then $5/1k MAU per Branch billing docs | SDK on iOS + Android | Vendor data-sharing + DPA; privacy manifest entry |
+| **AppsFlyer** | Yes | Yes | Zero plan: 12,000 free conversions in first 12 months, then $0.07/conversion | SDK on iOS + Android | DPA + privacy manifest; ATT prompt copy |
+| Adjust / Singular / Kochava / Airbridge | Yes | Yes | Contract; usually enterprise | SDK | DPA + privacy manifest |
+| **Expo `expo-applinks` / Software Mansion `@swmansion/react-native-detour`** | Yes (clipboard on iOS, Install Referrer on Android) | Partial (same mechanism) | $0 (library) | Expo module; requires dev build | Minimal; clipboard-read permission on iOS |
+
+### Recommendation (not approved)
+Start **minimal, deferred-attribution-capable** at launch, and escalate to a paid attribution SDK only when marketing spend justifies the cost:
+
+**Phase 05–15 launch layer:**
+- Native Universal Links on kiyumoo.com for installed-app routing.
+- Native App Links on kiyumoo.com with digital-asset-link file.
+- Software Mansion Detour (`@swmansion/react-native-detour`) via Expo Router `+native-intent` for deferred deep linking and referral capture; Android Install Referrer; iOS clipboard check with explicit consent copy.
+- Server-side attribution reconciliation: Kiyumoo issues `ref_token`s on the website / share surface; on first app event matches `ref_token` → user per `docs/MARKETING.md` referral rules.
+
+**Phase 17 (or earlier if performance marketing starts):**
+- Evaluate **Branch** (free tier covers ≤10k MAU which overlaps with Kiyumoo's year-1 target) or **AppsFlyer** (OneLink included with every plan). Decision keyed to (a) which fraud controls match `docs/BUSINESS_RULES.md` affiliate fraud posture, (b) which supports Meta / TikTok / Google Ads attribution that the marketing team needs, and (c) cost at projected MAU.
+
+**What stays unchanged:**
+- Referral data model and fraud prevention logic sit in Kiyumoo's `rewards` schema per `docs/BUSINESS_RULES.md`. The attribution SDK — whichever one lands — only feeds signals.
+- Consent handling (per `docs/SECURITY.md`): explicit toggle, bilingual copy (Pakistan audience), opt-out respected.
+- Smart web → app → store fallback (`docs/MARKETING.md`) works with either native-only or SDK-backed approach.
+
+### Risks
+- iOS attribution precision is structurally low post-ATT — do not design finance / payout rules that depend on it (`docs/BUSINESS_RULES.md` affiliate self-referral prevention must not rely solely on an SDK signal).
+- Clipboard-based attribution triggers iOS paste indicators — user-visible. Message the UX or avoid it for low-value flows.
+- If marketing spend is under ~$10k/month, paid attribution ROI is poor; the free Branch tier or OneLink's starter plan is usually sufficient.
+
+### Open questions
+- Which attribution events must feed `docs/BUSINESS_RULES.md` affiliate commissions? (Install vs sign-up vs first-order — pick one and gate the rest.)
+- Is kiyumoo.com domain registered? Required for Universal Links + App Links verification files.
+- Does `docs/MARKETING.md` consent model require ATT prompt at first launch, or only before marketing-attributed event capture?
+
+### Sources
+- [AppsFlyer — FDL deprecation guide](https://www.appsflyer.com/blog/mobile-marketing/fdl-deprecation-deep-linking/) (read 2026-12-13)
+- [Expo — Deferred deep linking the right way](https://expo.dev/blog/deferred-deep-linking-the-right-way) (read 2026-12-13)
+- [Expo — Universal Links & App Links](https://expo.dev/blog/universal-and-app-links) (read 2026-12-13)
+- [Software Mansion — Deferred deep linking](https://swmansion.com/blog/integrating-deferred-deep-linking-in-react-native-apps-1) (read 2026-12-13)
+- [Branch — Billing overview](https://help.branch.io/using-branch/docs/how-billing-works) (read 2026-12-13)
+- [AppsFlyer — Plans and pricing](https://www.appsflyer.com/pricing-2025/) (read 2026-12-13)
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| Universal Links `apple-app-site-association` file | Not drafted (needs kiyumoo.com + bundle IDs) |
+| App Links `assetlinks.json` file | Not drafted (needs kiyumoo.com + SHA-256 cert fingerprints) |
+| Detour / expo-applinks integration | Not integrated |
+| Branch / AppsFlyer account | Not created |
+| Referral `ref_token` server surface | Not implemented |
+
+### Deep-link blockers
+- **B-LINK-01** Choice between native-only (+ Detour) at launch and paid attribution SDK — recommendation above; founder decision pending.
+- Dependency: `kiyumoo.com` registration (also B-APPSTORE-02's Play Console verified-website prerequisite).
+
+---
+
+## App-store enrollment plan (P00-A10)
+Already covered in P00-A05 § "Apple Developer Program" and § "Google Play Console". Kept as an open task for Codex to produce a **combined enrollment checklist** (owners, target dates, documents) once B-RULE-10 is decided. No further draft needed for P00-A10 itself; it consolidates existing material.
