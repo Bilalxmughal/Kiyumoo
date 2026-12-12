@@ -29,6 +29,14 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 - After SECP docs: register PTA sender ID "KIYUMOO" under Techboot Pvt Ltd.
 **Note:** All public-facing branding remains "Kiyumoo" — Techboot Pvt Ltd is the behind-the-scenes legal entity on contracts and accounts.
 
+### B-APPSTORE-01 — Apple Developer Program (RESOLVED 2026-12-13, Bilal Mughal)
+**Decision:** Organization account already exists under **Black Drivo Pvt Ltd** (DUNS matched).
+**Action items:** Update App Store Connect display/seller name to "Kiyumoo". Provide Apple Team ID and bundle ID (`com.kiyumoo.app` proposed) for FCM/APNs config.
+
+### B-APPSTORE-02 — Google Play Console (RESOLVED 2026-12-13, Bilal Mughal)
+**Decision:** Organization account already exists under **Black Drivo Pvt Ltd**.
+**Action items:** Set developer display name to "Kiyumoo" in Play Console. Register kiyumoo.com domain and verify in Google Search Console (required for Play Console verified website).
+
 ## Open decisions requested of founder (summary; full list in BLOCKERS.md)
 - B-RULE-01 Merchant NTN/bank information — required or optional; documents vs form fields.
 - B-RULE-02 Partial shipment commission recognition — approve item-level delivered-quantity recognition.
