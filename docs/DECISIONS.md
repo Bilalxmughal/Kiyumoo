@@ -78,5 +78,6 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 **Rationale:** Better UX; avoids blocking a full cart over one brand's transient failure.
 **Affects:** Checkout orchestration logic, cart UI error states.
 
-## Open decisions (pending)
-- LICENSE choice for the repository.
+### LICENSE — Repository license (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** **Proprietary** — all rights reserved, Techboot Pvt Ltd.
+**Rationale:** Commercial product; source code is a competitive asset. No open-source distribution.
