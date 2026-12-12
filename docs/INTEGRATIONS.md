@@ -395,5 +395,64 @@ Drafted by Claude 2026-12-13. **No accounts created.** `docs/ARCHITECTURE.md` ma
 
 ---
 
-## Search (P00-A07), hosting (P00-A08), deep links (P00-A09), app-store enrollment plan (P00-A10)
+## Search — Typesense Cloud (P00-A07, draft)
+Drafted by Claude 2026-12-13. **No cluster provisioned.** `docs/ARCHITECTURE.md` fixes Typesense + pgvector as the search stack with Postgres as source of truth, async indexing, and DB search fallback.
+
+### Capabilities
+- Keyword + vector hybrid search (HNSW), tunable rank fusion, typo tolerance, synonyms, faceting — matches every requirement in `docs/MOBILE.md` Explore/Search.
+- Auto-embedding or pre-computed embeddings; Kiyumoo supplies pre-computed embeddings from OpenAI (P00-A06) so provider choice is controlled at the Nest API layer.
+- Optional GPU acceleration for on-cluster embedding generation — not needed under Kiyumoo's plan since embeddings are external.
+- Optional Search Delivery Network (SDN) across 3–5 regions for edge-near reads.
+
+### Cloud pricing shape (approximate, from secondary sources)
+Pricing is a dedicated-cluster hourly rate for RAM + vCPU + HA + SDN + GPU + disk, plus ≈9–12¢/GB bandwidth per region. No per-record or per-search fee. Disk is provisioned at **5× the chosen RAM**. HA requires **≥3 nodes across physically separated data centers**, with each node holding the **full dataset** (adds availability, not capacity). Burst vCPU tiers are inappropriate for sustained production traffic.
+
+**Launch cluster sizing (proposal, pending benchmark):**
+- RAM: start 4 GB per node, 3-node HA (12 GB total). Reasoning: `docs/ARCHITECTURE.md` long-term targets ≈5M products × (text payload + 1024d vector @ float32 ≈ 4 KB vector + 2–4 KB payload) but launch targets are 50+ brands and a much smaller catalogue. Typesense sizing guide suggests 2–3× dataset size for base RAM, plus vector overhead; 4 GB per node gives comfortable headroom at launch volumes.
+- vCPU: 4 vCPU per node (non-burst).
+- Disk: 20 GB per node (5× RAM).
+- SDN: **off at launch** (single region, Pakistan-adjacent latency acceptable); enable when LCP / p95 search miss targets.
+- HA: on.
+- Region: see B-HOST-01; pick the region closest to Supabase + API co-location.
+
+**Growth model:** Capacity Auto-Scaling (RAM/CPU over 12h rolling window → next tier within 24h) is available; keep enabled with alerts routed to Sentry.
+
+### Vector dimension and schema
+- OpenAI `text-embedding-3-small` @ **1024d** via Matryoshka truncation (per P00-A06, B-ENG-04). Both Typesense (`vec[1024]`) and pgvector (`vector(1024)`) use this.
+- Collection schema (draft):
+  - `products` — `name`, `brand_name`, `category_path`, `description_short`, `price_minor_units`, `currency`, `in_stock`, `embedding` (1024d), plus facet fields. Faceted on brand, category, price band, discount flag, cashback flag, stock.
+  - `brands` — `name`, `description`, `tagline`, `tags`, `embedding` (1024d).
+  - No `customer` or PII collection in Typesense.
+- Indexing path: Postgres triggers → outbox → BullMQ `index` queue → Typesense `upsert`. Fallback to Postgres FTS is `docs/ARCHITECTURE.md` baseline.
+
+### Hybrid search ranking (draft)
+- Keyword score weighted higher for exact brand / product name matches.
+- Vector score weighted higher for descriptive / intent queries (natural language).
+- Reciprocal-Rank-Fusion with a configurable mix per surface (Home vs Explore vs Brand page).
+- A/B via feature flags (`docs/ARCHITECTURE.md`) once analytics scaffolding is live.
+
+### Open questions
+- **Region selection** co-tied with B-HOST-01 (hosting). Pakistani-user latency depends on Typesense + API + Supabase being in the same region.
+- **Image-search** vector store: can live alongside text vectors in Typesense, or in pgvector only. Decision affects index-rebuild cadence. Recommend pgvector only for image embeddings at launch; Typesense for text + brand/product lexical.
+- **Backup / restore drill** per `docs/DEPLOYMENT.md` — Typesense snapshots + offsite copy cadence.
+
+### Sources
+- [Typesense Cloud HA guide](https://cloud-help.typesense.org/article/high-availability) (read 2026-12-13)
+- [Typesense Running in Production](https://typesense.org/docs/guide/running-in-production.html) (read 2026-12-13)
+- [Typesense System Requirements](https://typesense.org/docs/guide/system-requirements.html) (read 2026-12-13)
+- Secondary pricing summaries; primary pricing page (interactive calculator) pending direct verification.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| Typesense Cloud dev cluster | Not provisioned |
+| Benchmark on 10k sample products @ 1024d | Not run |
+| Hybrid-rank tuning A/B | Not run |
+
+### Search blocker
+- **B-SEARCH-01** Typesense Cloud plan + region — resolved at draft level (3-node HA, 4GB RAM/4vCPU each as launch starting point; region tied to B-HOST-01); cluster provisioning and benchmark pending.
+
+---
+
+## Hosting (P00-A08), deep links (P00-A09), app-store enrollment plan (P00-A10)
 Pending tasks. No evidence recorded yet. Each will receive its own section with the same evidence rule.

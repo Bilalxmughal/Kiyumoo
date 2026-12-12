@@ -20,3 +20,5 @@
 - P00-A05 push + developer accounts draft committed. FCM v1 OAuth-token path and APNs token-based .p8 flow documented; Apple and Google org enrollment hard-dependent on B-RULE-10 + D-U-N-S Number; buffer ≥4 weeks into Phase 24 for Apple review.
 - P00-A05 merged into `main` as a72f8b9 (PR #6).
 - P00-A06 AI providers draft committed. Workload-to-provider mapping (OpenAI embeddings / moderation / categorization; Vertex AI for multimodal + long-context / support), no-PII-in-prompts default, ZDR pursued only when PII unavoidable, embedding-dimension recommendation OpenAI small @ 1024d (B-ENG-04).
+- P00-A06 merged into `main` as f5c7fe4 (PR #7).
+- P00-A07 Typesense Cloud draft committed. 3-node HA, 4GB RAM / 4vCPU each at launch, 20GB disk, SDN off, 1024d vectors via Matryoshka truncation. Collection schema draft for products and brands. Region tied to B-HOST-01.
