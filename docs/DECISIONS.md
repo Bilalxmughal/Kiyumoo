@@ -12,6 +12,20 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 - Independent review is mandatory for any change touching finance, security, external integrations or attribution; the implementing agent cannot self-approve.
 - Conventional Commits, protected `main`, PR-only merges, temporary worktrees for parallel work.
 
+## Founder decisions — Track B (B-RULE series)
+
+### B-RULE-10 — Legal entity (APPROVED 2026-12-13, Bilal Mughal)
+**Decision:** Legal entity is **Kiyumoo Pvt Ltd**, incorporated in **Pakistan**.
+**Rationale:** Founder confirmed.
+**Unblocked by this decision:** Apple Developer Program (org enrollment), Google Play Console (org), Shopify Partner account, PTA sender ID registration, bank account opening, payment gateway merchant account, D-U-N-S Number application, all DPAs with AI/OTP/push providers.
+**Next actions:**
+- Founder: incorporate Kiyumoo Pvt Ltd (SECP registration).
+- Founder: apply for D-U-N-S Number (Dun & Bradstreet) under "Kiyumoo Pvt Ltd" — exact name match required for Apple.
+- Founder: open business bank account in entity name.
+- After SECP + DUNS: enroll Apple Developer Program (org), Google Play Console (org), Shopify Partner.
+- After bank account: apply for payment gateway (JazzCash Business / Easypaisa Business or preferred gateway).
+- After SECP: register PTA sender ID "KIYUMOO" under entity.
+
 ## Open decisions requested of founder (summary; full list in BLOCKERS.md)
 - B-RULE-01 Merchant NTN/bank information — required or optional; documents vs form fields.
 - B-RULE-02 Partial shipment commission recognition — approve item-level delivered-quantity recognition.
@@ -22,5 +36,4 @@ See `project/BLOCKERS.md` for unresolved decisions. Record future changes with d
 - B-RULE-07 Account deletion vs lawful financial retention periods.
 - B-RULE-08 OTP delivery method given SMS marketing disabled.
 - B-RULE-09 Multi-brand bag UX when one brand's checkout is unavailable.
-- B-RULE-10 Legal entity name and jurisdiction.
 - LICENSE choice for the repository.
