@@ -18,6 +18,9 @@ Scope: verify current Play Console closed-testing requirements from primary sour
 ## P00-A06 AI providers — ready for Codex verification
 Scope: verify OpenAI and Google data-controls primary pages (ZDR eligibility, residency), run an embedding-quality micro-benchmark on a representative catalogue slice once keys land, propose a cost-telemetry dashboard spec, confirm Vertex AI grounding-with-Google-Search 3-day log cannot be disabled.
 
+## P00-A07 Typesense Cloud — ready for Codex verification
+Scope: verify current Cloud pricing against the interactive calculator once a region is chosen; benchmark indexing and p95 search latency on 10k representative products at 1024d; tune HNSW parameters; confirm backup/snapshot cadence and offsite restore plan per `docs/DEPLOYMENT.md`.
+
 ## Template
 ```
 ## <date> — <task ID>

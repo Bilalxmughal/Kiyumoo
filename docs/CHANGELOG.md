@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-13 — P00-A07 Typesense Cloud (draft): 3-node HA at 4GB RAM / 4vCPU per node, 1024d vectors, SDN off at launch; hybrid-rank design, growth via Cloud Auto-Scaling; region co-decided with B-HOST-01.
 - 2026-12-13 — P00-A06 AI providers (draft): workload-to-provider mapping (OpenAI embeddings / moderation / categorization; Gemini / Vertex AI for multimodal / long-context / support assistant), data-governance posture (no PII in prompts by default; ZDR when unavoidable), budgets/keys/flags, embedding-dimension recommendation (OpenAI small @ 1024d — B-ENG-04).
 - 2026-12-13 — P00-A05 push + developer accounts (draft): FCM HTTP v1 path, APNs token-based (.p8) flow, Apple Developer org enrollment requirements, Google Play Console org verification. External-approval work must start before Phase 24; everything gated on B-RULE-10.
 - 2026-12-13 — P00-A04 OTP provider shortlist (draft): PTA regulatory frame, provider comparison table (Sinch primary, Infobip alternative, Twilio ruled out on cost, Firebase as client-side option, local aggregators as cost alternative), design recommendation, launch-gate blockers.

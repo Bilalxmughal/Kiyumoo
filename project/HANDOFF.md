@@ -129,6 +129,20 @@
   - **Founder + engineering:** signoff embedding-dimension choice; authorize OpenAI + Vertex AI dev accounts with budget caps.
   - **Codex:** verify OpenAI and Google primary data-controls pages, run embedding-quality micro-benchmark on a sample catalogue once keys land, propose observability dashboard for AI cost telemetry.
 
+## 2026-12-13 — Claude — P00-A07
+- Task: Typesense Cloud plan (draft).
+- Scope: Documented capabilities (keyword + vector hybrid, HNSW, SDN, HA), pricing shape (hourly RAM/vCPU/HA/SDN/GPU/disk + bandwidth, no per-record or per-search fee), HA capacity trade-off (nodes add availability, not capacity), launch sizing proposal (3-node HA, 4GB RAM/4vCPU, 20GB disk per node, SDN off), vector dimension (1024d via OpenAI Matryoshka truncation) and collection schema draft, hybrid-rank design, growth via Cloud Auto-Scaling, and backup/restore considerations.
+- Files changed: `docs/INTEGRATIONS.md`, `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md`.
+- Commit SHA: pending (worktree `claude/p00-a07-typesense`).
+- Tests run: none.
+- External evidence: Typesense docs (primary) + secondary pricing summaries (official pricing is an interactive calculator; direct verification pending at provisioning time).
+- Limitations:
+  - Exact launch pricing can only be fixed after choosing region (B-HOST-01) and running the calculator.
+  - Benchmarks on sample catalogue require a provisioned cluster.
+- Next action and owner:
+  - **Founder:** authorize provisioning a Typesense Cloud dev cluster (nominal cost); decide region jointly with B-HOST-01.
+  - **Codex:** run embedding-indexing benchmark on 10k representative products at 1024d once cluster is up; tune HNSW parameters; produce p95 search-latency numbers to feed `docs/TESTING.md` targets (<300ms).
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
