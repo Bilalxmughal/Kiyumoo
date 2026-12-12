@@ -22,3 +22,5 @@
 - P00-A06 AI providers draft committed. Workload-to-provider mapping (OpenAI embeddings / moderation / categorization; Vertex AI for multimodal + long-context / support), no-PII-in-prompts default, ZDR pursued only when PII unavoidable, embedding-dimension recommendation OpenAI small @ 1024d (B-ENG-04).
 - P00-A06 merged into `main` as f5c7fe4 (PR #7).
 - P00-A07 Typesense Cloud draft committed. 3-node HA, 4GB RAM / 4vCPU each at launch, 20GB disk, SDN off, 1024d vectors via Matryoshka truncation. Collection schema draft for products and brands. Region tied to B-HOST-01.
+- P00-A07 merged into `main` as 3406875 (PR #8).
+- P00-A08 hosting evaluation draft committed. Target AWS Mumbai (ap-south-1) co-location: Supabase + Vercel bom1 + Upstash Mumbai. Recommend Fly.io Mumbai for API + workers in place of Railway Singapore (no India region). RPO/RTO proposal per system; cost envelope ≈$500/month launch baseline before scale.

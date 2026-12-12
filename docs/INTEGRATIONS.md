@@ -454,5 +454,94 @@ Pricing is a dedicated-cluster hourly rate for RAM + vCPU + HA + SDN + GPU + dis
 
 ---
 
-## Hosting (P00-A08), deep links (P00-A09), app-store enrollment plan (P00-A10)
+## Hosting evaluation (P00-A08, draft)
+Drafted by Claude 2026-12-13. `docs/DEPLOYMENT.md` proposes Vercel (website, admin), Railway (Shopify, API, workers), Supabase (DB, Auth, Storage), managed Redis, Typesense Cloud, Cloudflare. Hosting choice is explicitly "provisional pending cost/load evaluation."
+
+### Region strategy
+Kiyumoo's audience is Pakistan. The closest major hyperscaler region is **AWS Mumbai (ap-south-1)**. Target co-location of every stateful component in Mumbai; let stateless/edge components use their provider's PoP network.
+
+| Component | Target region | Rationale |
+|---|---|---|
+| Supabase (Postgres, Auth, Storage, Realtime, pgvector) | `ap-south-1` (Mumbai) | Primary DB latency to Pakistan ≈ shortest commercial option |
+| Typesense Cloud | `ap-south-1` if offered, else `ap-southeast-1` (Singapore) | Co-locate with Supabase; SDN off at launch |
+| Managed Redis (Upstash) | Mumbai (regional database) | Writes go to primary; keep primary in Mumbai |
+| Vercel Functions (website + admin SSR) | `bom1` (Mumbai) | Pro plan gets per-function region; pin to `bom1` |
+| Vercel Edge network | Global | Static assets served from nearest PoP |
+| Workers / Shopify app / NestJS API | See "Workers host choice" below | Railway has no India region |
+| CDN / DNS / WAF | Cloudflare | Global; configure Pakistan-aware caching |
+
+### Workers host choice (open)
+`docs/DEPLOYMENT.md` names **Railway** for Shopify app + API + workers (with "Docker portable" so this is not a hard commitment). Railway's deploy regions are US West, US East, EU West (Amsterdam), SEA (Singapore) — **no Mumbai**. Secondary sources suggest p50 Singapore→India ≈ 75 ms, several hundred for first-hit from Pakistan.
+
+Alternatives to evaluate on Phase 00 cost sheet:
+| Host | India region? | Docker | Notes |
+|---|---|---|---|
+| Railway (Singapore) | No (SEA only) | Yes | Simple DX; adds latency on every DB round-trip to Supabase Mumbai |
+| Fly.io (Mumbai `bom`) | Yes | Yes | Co-locates with Supabase; mature queue-worker patterns |
+| Render | Singapore + Frankfurt + US | Yes | No Mumbai region today |
+| Vercel Functions (`bom1`) | Yes | No (JS runtime only) | API fits if staying JS/TS; heavy workers less fit |
+| AWS Fargate / EC2 Mumbai | Yes | Yes | Lowest latency; higher ops burden; `docs/DEPLOYMENT.md` prefers managed |
+
+**Recommendation (not approved):** move the NestJS API and BullMQ workers to **Fly.io Mumbai**; keep the Shopify embedded app on Vercel Functions `bom1` (it's a thin Remix/React Router app that benefits from edge). Reconsider if Railway opens Mumbai before Phase 04. Shopify app can also stay on Railway Singapore — Shopify webhooks don't need ultra-low latency as long as HMAC verify + outbox write is fast.
+
+### SLAs and PITR
+- **Supabase:** PITR is a paid add-on. Secondary sources price it at ≈$100/month for a 7-day window; verify at provisioning. Daily backups included on paid plans with 7-day retention on Pro. Backup-location region is **not published** by Supabase — flag to legal review for data-residency rules.
+- **Vercel:** Functions get multi-AZ redundancy by default; multi-region on Pro/Enterprise (5 / all regions).
+- **Railway / Fly / Upstash / Typesense:** SLAs and cost pending direct quote once region and plan finalized.
+
+### RPO / RTO proposal (not approved)
+| System | RPO | RTO | Mechanism |
+|---|---|---|---|
+| Supabase Postgres | 2 min (PITR worst-case) | 1 h | PITR + daily backup + documented runbook |
+| Supabase Storage (public bucket: brand/banner) | 24 h | 2 h | Daily snapshot + re-upload runbook |
+| Supabase Storage (private bucket: support/invoices) | 15 min | 1 h | Frequent snapshot + signed-URL rotation |
+| Typesense Cloud | 24 h | 2 h (rebuild from Postgres source of truth) | Nightly snapshot + rebuild script; Postgres is source |
+| Redis / BullMQ | best-effort | best-effort | Jobs reconstructable from Postgres + Shopify webhooks |
+| Shopify webhook inbox (`webhook_inbox`) | 0 | 0 | HMAC + idempotency means Shopify replays safely |
+
+Restore drills in Phase 23. Document and test, do not just claim.
+
+### Cost envelope (rough, launch volumes)
+Not firm. Verify at provisioning time.
+| Line | Monthly (USD, rough) |
+|---|---|
+| Supabase Pro + PITR add-on | $25 + ≈$100 |
+| Vercel Pro (team) | $20/user |
+| Fly.io API + workers (3 shared-CPU 2x, 2 GB each) | $30–60 |
+| Upstash Redis (Fixed plan, Mumbai) | $10–20 |
+| Typesense Cloud (3-node HA, 4GB/4vCPU) | ≈$200–300 (verify via calculator) |
+| Cloudflare (Free/Pro) | $0 or $20 |
+| Sentry (Team) | $26 |
+| **Baseline total (launch)** | **≈$500/month** before scale, AI/SMS costs |
+
+AI costs (P00-A06), SMS costs (P00-A04), payout/gateway fees (P00-A03) and Apple/Google developer fees ($99 + $25 one-time) are separate lines; log in a cost model in Phase 00 exit.
+
+### Observability baseline (`docs/DEPLOYMENT.md` + `docs/ARCHITECTURE.md`)
+- Sentry per app (mobile, website, admin, Shopify app, API).
+- OpenTelemetry collector forwarding to Sentry Performance + Supabase logs.
+- Structured redacted logs (no PII; follow `docs/SECURITY.md`).
+- Uptime checks on public endpoints; synthetic transactions for critical paths (sign-in, cart create, checkout open, order fetch).
+
+### Open questions
+- Confirm current Supabase Mumbai region GA status with a product manager (secondary source only).
+- Request **backup-location** statement from Supabase (compliance item).
+- Pick workers host (Railway Singapore vs Fly.io Mumbai).
+- Cloudflare WAF / Bot Management level per `docs/SECURITY.md` (Free vs Pro vs Business depends on launch risk appetite).
+
+### Hosting blockers
+- **B-HOST-01** Hosting split — workers host and backup-location policy are the two open items; all others resolvable at provisioning.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| Supabase project (dev, Mumbai) | Not provisioned |
+| Vercel project | Not provisioned |
+| Workers host account | Pending host choice |
+| Upstash Redis (Mumbai) | Not provisioned |
+| Typesense Cloud cluster | Not provisioned |
+| Cloudflare zones for kiyumoo.com | Not provisioned (domain registration pending per P00-A05) |
+
+---
+
+## Deep links (P00-A09), app-store enrollment plan (P00-A10)
 Pending tasks. No evidence recorded yet. Each will receive its own section with the same evidence rule.
