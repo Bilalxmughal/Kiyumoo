@@ -14,3 +14,5 @@
 - P00-A02 courier matrix draft committed. Seven-row matrix for PostEx, TCS, Leopards, Trax, M&P, BlueEx, Call Courier with access, auth, booking/tracking/webhook/COD/return columns and primary source per row. Flagged new blocker B-COUR-NEW-01 (Call Courier → PostEx consolidation). No merchant credentials held yet; founder outreach required before Codex sandbox evidence.
 - P00-A02 merged into `main` as 1cc99a2 (PR #3).
 - P00-A03 payments / payouts feasibility draft committed. Two matrices (commission collection, cashback payout) plus SBP regulatory posture and a recommended voucher-only launch default. Legal review and founder decision on legal entity (B-RULE-10) are the gating items.
+- P00-A03 merged into `main` as 64636df (PR #4).
+- P00-A04 OTP provider shortlist draft committed. Sinch primary candidate (direct Jazz connection per secondary), Infobip alternative, Firebase as client-side option, Twilio ruled out on cost (~US$0.47/SMS to Pakistan). PTA sender ID registration needs legal entity (B-RULE-10); email/password remains first-class fallback per approved scope.

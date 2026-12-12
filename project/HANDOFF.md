@@ -80,6 +80,23 @@
   - **Founder + counsel:** confirm legal entity (B-RULE-10) and decide on voucher-only launch vs regulated payout at launch. Engage Pakistani counsel on PSO/PSP/EMI applicability.
   - **Codex:** independently verify the SBP sources, confirm current PSO/PSP register still lists PayFast and Safepay, and extend with per-partner KYC checklists once the voucher-vs-payout decision is taken.
 
+## 2026-12-13 — Claude — P00-A04
+- Task: OTP provider shortlist (draft).
+- Scope: Researched PTA regulatory frame (sender ID registration per operator, OTP exemption from DNCR, June 2026 consultation on Corporate SMS tariffs) and SMS/Verify providers (Sinch, Infobip, Twilio Verify, Vonage, Bird, Firebase Phone Auth, local Pakistani aggregators). Documented a design recommendation (provider abstraction, auth-path redundancy, rate limits, SMS-regions allowlist, observability, bilingual consent copy). Confirmed email-password remains a first-class fallback per `docs/PRODUCT_REQUIREMENTS.md`.
+- Files changed:
+  - `docs/INTEGRATIONS.md` (OTP section)
+  - `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md` (this entry)
+- Commit SHA: pending (worktree `claude/p00-a04-otp`).
+- Tests run: none (documentation only).
+- External evidence: provider marketing pages and compliance guides (secondary); PTA primary pages pending direct review.
+- Limitations:
+  - No provider contacted; no Pakistan quotes.
+  - PTA regulation text not read directly.
+  - Twilio Pakistan rate figure (~US$0.47/SMS) is a single aggregator snapshot; verify.
+- Next action and owner:
+  - **Founder:** confirm B-RULE-08 ("SMS OTP via managed verification provider; email/password remains first-class alternative"). Authorize outreach for Sinch and Infobip Pakistan quotes. Decide B-RULE-10 so PTA sender ID application can start.
+  - **Codex:** independently verify PTA sender ID requirements against the primary PTA source, confirm Twilio current Pakistan pricing, and prepare a side-by-side cost model once at least one quote lands.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>

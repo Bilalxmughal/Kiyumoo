@@ -9,6 +9,9 @@
 | P00-C01 DATABASE_SCHEMA draft ERD | Codex | Spot-check tenant isolation, RLS intent, financial invariants (journal debit=credit, idempotency keys, integer minor units) | Not started |
 | P00-C02 API contract draft | Codex | Review finance/security endpoints: idempotency, attribution token verification, webhook signature handling | Not started |
 
+## P00-A04 OTP shortlist — ready for Codex verification
+Scope: validate PTA sender ID requirements against the primary PTA source; confirm current Pakistan SMS pricing for each candidate provider; verify Sinch's "exclusive Jazz partnership" claim is still accurate; prepare a side-by-side cost model once at least one Pakistan quote is obtained.
+
 ## Template
 ```
 ## <date> — <task ID>

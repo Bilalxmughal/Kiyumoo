@@ -233,5 +233,54 @@ OTP is a separate integration and is addressed in P00-A04. It is not a payout co
 
 ---
 
-## OTP, push, AI, search, hosting, deep links
-Pending tasks P00-A04..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
+## OTP provider shortlist (P00-A04, draft)
+Drafted by Claude 2026-12-13. **No provider contacted. No sender ID applied for.** OTP is the one channel where `docs/PRODUCT_REQUIREMENTS.md` keeps SMS active even though marketing SMS and WhatsApp are disabled at launch — so the OTP track is unavoidable.
+
+### Pakistan regulatory frame (PTA)
+- **Sender ID registration is mandatory.** A commercial sender ID must be registered with PTA **and separately with each of the four mobile operators** (Jazz, Telenor/Ufone, Zong) before A2P traffic is accepted. Transactional / OTP messages are generally exempt from DNCR marketing checks, but they still require a registered sender ID.
+- **Sender display varies by carrier.** Jazz supports alphanumeric sender IDs for A2P; Telenor/Ufone typically route A2P through shortcodes. Zong is reported as alphanumeric-capable. Treat these as unverified per-operator items until confirmed by the chosen aggregator.
+- **Consent.** The 2022 PTA amendment requires per-user consent for marketing SMS (English and Urdu copy) with records kept. OTP is transactional and not subject to this, but any adjacent promotional use reuses the same infrastructure, so the consent regime must be built in regardless (aligns with `docs/SECURITY.md`'s consent/opt-out stance).
+- **June 2026 consultation** on classifying Corporate SMS as a separate relevant market could lead to PTA tariff regulation. Watch for updates; cost model could shift.
+- **Sources:**
+  - [Telerivet — Pakistan SMS compliance guide](https://www.telerivet.com/blog/pakistan-sms-compliance-pta) (read 2026-12-13, secondary)
+  - [Monty Mobile — PTA Corporate SMS market review (2026)](https://montymobile.com/blogs/a2p-sms-aggregation-and-monetization-in-pakistan-what-ptas-corporate-sms-market-review-means/) (read 2026-12-13, secondary)
+  - PTA website — primary review pending.
+
+### Provider shortlist
+
+| Provider | Pakistan route | Pricing signal | Verification product | Sender ID handling | Candidate rank | Open questions |
+|---|---|---|---|---|---|---|
+| **Sinch** | Secondary source: "direct operator connections in Pakistan, with exclusive partnership with Jazz for international A2P traffic" | Not published per-country; contract-based | Verification API (SMS + flash call + callout) | Aggregator handles PTA + operator registration | **Primary candidate** — strongest direct-connect signal | Confirm Jazz partnership still exclusive; obtain Pakistan quote; confirm Telenor/Ufone/Zong routes |
+| Infobip | Global: 800+ direct operator connections; adaptive routing around congestion. Pakistan route not explicitly published | Contract-based | 2FA API | Aggregator handles PTA + operator registration | **Alternative primary** | Obtain Pakistan quote; confirm per-operator routes |
+| Twilio Verify | SMS to Pakistan ≈ US$0.47 per message per one aggregator snapshot (13 Oct 2026) + Verify fee US$0.05 per successful verification | Prohibitively expensive at Kiyumoo scale | Verify API (SMS, WhatsApp, flash call, silent network auth) | Twilio handles senderID via aggregator; registration cost separate | **Fallback only** — cost rules it out at scale, but sensible for early dev-testing | Verify current Twilio Pakistan rate; silent network auth availability for Pakistan operators |
+| Vonage | Global Verify API; routing similar to Twilio/Sinch | Not published for Pakistan | Verify API v2 | Per-country | Alternative | Pakistan quote; carrier routes |
+| Bird (ex-MessageBird) | Comparison notes "strong in Europe"; weaker route transparency for Pakistan; "SMS-pumping protection not yet available" per secondary | Not published | Verify API | Per-country | Lower priority | Confirm Pakistan routing; verify fraud/pumping controls |
+| Firebase Phone Auth | SMS via Google's own aggregation; PTML (Telenor) carrier verification supported on Android per TechJuice | 3,000 SMS/day cap on standard tier; 150 verif/hour per IP; Pakistan noted among highest per-verification prices | Phone Auth SDK | Google handles | **Candidate for client-side simplicity** only if cost acceptable and Android-PTML path matures | Pricing per verification; whether iOS has equivalent silent flow; abuse protection via SMS regions allowlist |
+| Local Pakistani aggregator (e.g. sent.dm, Monty Mobile, Veevotech) | Direct operator contracts | Typically cheaper per-SMS than global providers | Usually SMS-only (no managed verification state) | Direct submission with operators | **Cost alternative** — Kiyumoo manages verification state itself | Reliability SLA; developer tooling quality; delivery receipts |
+
+### Design recommendation (not approved)
+- **Abstraction:** Build a verification-provider interface (`send_otp(phone, template)`, `verify_otp(phone, code)`, `get_cost_per_region()`) so the choice between Sinch / Infobip / Firebase / local aggregator is a config change, not a rewrite. Put it in the `notifications` package per `docs/ARCHITECTURE.md`.
+- **Auth path redundancy:** `docs/PRODUCT_REQUIREMENTS.md` already approves OTP **and** email-password **and** Google **and** Apple. Keep email-password viable so an SMS outage does not block onboarding.
+- **Rate limit + abuse control:** Per-phone and per-IP throttles (per `docs/SECURITY.md`), SMS-regions allowlist (Pakistan only at launch), monitor verification success rate (< 75% in a region is a pumping signal).
+- **Observability:** OTP send/verify events feed first-party analytics (`docs/ARCHITECTURE.md`) and Sentry alerts on verification-failure spike.
+- **Consent copy:** Pakistan's PTA regime permits OTP as transactional, but keep English + Urdu copy for any adjacent SMS to simplify a later PTA DNCR audit.
+
+### Launch-gate blockers
+- **B-RULE-08** OTP method confirmation (ambiguous → recommend "SMS OTP via managed verification provider; email/password remains a first-class alternative").
+- Sender ID registration cannot start until **B-RULE-10** legal entity is chosen (PTA registers against a registered business).
+- A Pakistan quote from Sinch or Infobip is needed to validate the cost model for the 50k registered / 20k MAU target.
+
+### Sandbox evidence status
+| Item | Status |
+|---|---|
+| Sinch account | Not created |
+| Infobip account | Not created |
+| Twilio dev account | Available (useful for early-dev only; cost prohibits launch) |
+| Firebase project | Not created |
+| PTA sender ID application | Depends on B-RULE-10 |
+| Operator registrations (Jazz, Telenor/Ufone, Zong) | Not started |
+
+---
+
+## Push, AI, search, hosting, deep links
+Pending tasks P00-A05..A10. No evidence recorded yet. Each will receive its own section with the same evidence rule.
