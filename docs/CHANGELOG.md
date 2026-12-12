@@ -1,4 +1,5 @@
 # Changelog
+- 2026-12-13 — P00-A08 hosting evaluation (draft): target AWS Mumbai co-location (Supabase, Vercel bom1, Upstash); recommend Fly.io Mumbai for API+workers (Railway has no India region); per-system RPO/RTO proposal; ≈$500/mo launch baseline.
 - 2026-12-13 — P00-A07 Typesense Cloud (draft): 3-node HA at 4GB RAM / 4vCPU per node, 1024d vectors, SDN off at launch; hybrid-rank design, growth via Cloud Auto-Scaling; region co-decided with B-HOST-01.
 - 2026-12-13 — P00-A06 AI providers (draft): workload-to-provider mapping (OpenAI embeddings / moderation / categorization; Gemini / Vertex AI for multimodal / long-context / support assistant), data-governance posture (no PII in prompts by default; ZDR when unavoidable), budgets/keys/flags, embedding-dimension recommendation (OpenAI small @ 1024d — B-ENG-04).
 - 2026-12-13 — P00-A05 push + developer accounts (draft): FCM HTTP v1 path, APNs token-based (.p8) flow, Apple Developer org enrollment requirements, Google Play Console org verification. External-approval work must start before Phase 24; everything gated on B-RULE-10.

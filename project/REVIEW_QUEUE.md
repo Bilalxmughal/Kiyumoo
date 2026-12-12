@@ -21,6 +21,9 @@ Scope: verify OpenAI and Google data-controls primary pages (ZDR eligibility, re
 ## P00-A07 Typesense Cloud — ready for Codex verification
 Scope: verify current Cloud pricing against the interactive calculator once a region is chosen; benchmark indexing and p95 search latency on 10k representative products at 1024d; tune HNSW parameters; confirm backup/snapshot cadence and offsite restore plan per `docs/DEPLOYMENT.md`.
 
+## P00-A08 Hosting — ready for Codex verification
+Scope: verify Supabase Mumbai GA status and request a backup-location statement; verify Vercel `bom1` Pro feature set; produce a per-plan cost calculator reconciling Supabase + Vercel + workers host + Upstash + Typesense + Cloudflare + Sentry; validate the RPO/RTO proposal against `docs/DEPLOYMENT.md` and `docs/TESTING.md`.
+
 ## Template
 ```
 ## <date> — <task ID>

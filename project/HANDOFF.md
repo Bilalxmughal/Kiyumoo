@@ -143,6 +143,21 @@
   - **Founder:** authorize provisioning a Typesense Cloud dev cluster (nominal cost); decide region jointly with B-HOST-01.
   - **Codex:** run embedding-indexing benchmark on 10k representative products at 1024d once cluster is up; tune HNSW parameters; produce p95 search-latency numbers to feed `docs/TESTING.md` targets (<300ms).
 
+## 2026-12-13 — Claude — P00-A08
+- Task: Hosting evaluation (draft).
+- Scope: Mapped Kiyumoo's stack to AWS Mumbai (ap-south-1) co-location (Supabase, Vercel bom1 Functions, Upstash Mumbai Redis); evaluated workers host options given Railway has no India region (recommend Fly.io Mumbai); documented RPO/RTO proposal per system; drafted cost envelope (≈$500/month launch baseline before scale); listed open items (Supabase backup-location policy, final workers host, Cloudflare tier). Did not change the approved stack components — only the deployment-provider shape, which `docs/DEPLOYMENT.md` explicitly left provisional.
+- Files changed: `docs/INTEGRATIONS.md`, `project/BLOCKERS.md`, `TASKS.md`, `HANDOFF.md`.
+- Commit SHA: pending (worktree `claude/p00-a08-hosting`).
+- Tests run: none.
+- External evidence: Supabase, Vercel, Railway, Upstash docs (primary, 2026-12-13); some pricing from secondary sources.
+- Limitations:
+  - No provider quote; no sandbox deployment.
+  - Supabase backup-location is a published-gap; needs direct confirmation.
+  - Cost figures are rough until a calculator pass with the final plan tier.
+- Next action and owner:
+  - **Founder:** approve direction (Mumbai co-location + Fly.io for workers); authorize dev-project provisioning on Supabase, Vercel, Upstash, Typesense.
+  - **Codex:** verify current Supabase Mumbai GA, request backup-location statement, verify Vercel `bom1` Pro features, build a per-plan cost calculator for review.
+
 ## Template
 ```
 ## <date> — <agent> — <task ID>
