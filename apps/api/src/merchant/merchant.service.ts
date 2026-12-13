@@ -72,4 +72,34 @@ export class MerchantService {
     if (error || !data) throw new NotFoundException('No pending application to withdraw');
     return data;
   }
+
+  async getShopifyStatus(userId: string, accessToken: string) {
+    const { data: app } = await this.db.forUser(accessToken)
+      .from('merchant_applications')
+      .select('shopify_domain, status')
+      .eq('applicant_id', userId)
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (!app) return { approved: false, shopify_domain: null, connected: false };
+
+    const shopDomain = app.shopify_domain;
+    if (!shopDomain) return { approved: true, shopify_domain: null, connected: false };
+
+    // Check if a Shopify session exists for this domain (approved merchant policy allows this)
+    const { data: session } = await this.db.forUser(accessToken)
+      .from('shopify_sessions')
+      .select('shop, installed_at, scope')
+      .eq('shop', shopDomain)
+      .maybeSingle();
+
+    return {
+      approved: true,
+      shopify_domain: shopDomain,
+      connected: !!session,
+      session: session ? { installed_at: session.installed_at, scope: session.scope } : null,
+    };
+  }
 }

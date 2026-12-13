@@ -99,6 +99,12 @@ export class ShopifyService {
     await this.db.client.from('shopify_sessions').delete().eq('shop', shop);
   }
 
+  /** Redirect URL after Shopify OAuth install — merchant portal with shop param */
+  getMerchantPortalUrl(shop: string): string {
+    const portalUrl = this.cfg.get<string>('shopify.merchantPortalUrl') ?? this.appUrl;
+    return `${portalUrl}/dashboard/shopify?shop=${encodeURIComponent(shop)}&installed=1`;
+  }
+
   // ── Webhook HMAC ─────────────────────────────────────────────────────
 
   /**

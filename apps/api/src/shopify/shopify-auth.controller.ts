@@ -66,8 +66,9 @@ export class ShopifyAuthController {
 
     this.logger.log(`Shopify installed: ${shop} (scopes: ${scope})`);
 
-    // TODO Phase 06: redirect into the embedded merchant dashboard
-    reply.redirect(302, `/?shop=${shop}&installed=1`);
+    // Phase 06: redirect merchant into the portal dashboard after install
+    const merchantPortalUrl = this.shopify.getMerchantPortalUrl(shop);
+    reply.redirect(302, merchantPortalUrl);
   }
 
   private validateShopDomain(shop: string): void {

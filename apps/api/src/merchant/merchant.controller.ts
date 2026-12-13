@@ -65,4 +65,10 @@ export class MerchantController {
   withdraw(@CurrentUser() user: JwtUser) {
     return this.svc.withdraw(user.id, user.accessToken);
   }
+
+  /** Shopify store connection status for approved merchant */
+  @Get('shopify')
+  getShopifyStatus(@CurrentUser() user: JwtUser) {
+    return this.svc.getShopifyStatus(user.id, user.accessToken);
+  }
 }

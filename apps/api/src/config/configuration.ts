@@ -18,5 +18,6 @@ export default () => ({
     appUrl:           process.env.SHOPIFY_APP_URL!,
     encryptKey:       process.env.SHOPIFY_ENCRYPT_KEY!,
     attributionSecret: process.env.SHOPIFY_ATTRIBUTION_SECRET!,
+    merchantPortalUrl: process.env.SHOPIFY_MERCHANT_PORTAL_URL,
   },
 });
