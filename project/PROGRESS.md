@@ -63,7 +63,7 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - **DTO validation**: added `class-validator` decorators to all DTOs — `ValidationPipe({ whitelist: true })` was stripping undecorated properties.
 - Full test suite: login ✓, GET /auth/me ✓, GET /profile/me ✓, PATCH /profile/me ✓, 401 no-token ✓, 401 wrong-password ✓.
 
-## Phase 06 — Merchant Onboarding (Step 1 + Step 2 complete 2026-12-13)
+## Phase 06 — Merchant Onboarding (Steps 1–3 complete 2026-12-13)
 - `merchant_applications` table with RLS policies (migration 20261213000008): applicants can read own, insert, withdraw (pending only); superadmin gets full access.
 - `application_status` enum: pending/approved/rejected/withdrawn.
 - `MerchantModule`: `MerchantService` + `MerchantController` registered in AppModule.
@@ -72,6 +72,9 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - DELETE /v1/merchant/application — withdraws pending application.
 - Full test suite (5/5): apply ✓, get ✓, duplicate 409 ✓, withdraw ✓, no-token 401 ✓.
 - Root cause fixed: `SUPABASE_SERVICE_ROLE_KEY` was set to a non-JWT value; reverted to anon key JWT so `auth.getUser()` apikey header is valid.
+- Step 3 (Admin Approval API): `SuperadminGuard` checks `profiles.role = superadmin` via `forUser(accessToken)`.
+- `AdminModule`: GET /v1/admin/merchant-applications (list + ?status filter), PATCH /v1/admin/merchant-applications/:id (approve/reject).
+- Full admin test suite (5/5): list ✓, filter ✓, approve ✓, double-review 404 ✓, no-token 401 ✓.
 
 ## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
 - `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.

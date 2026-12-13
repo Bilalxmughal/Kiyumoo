@@ -12,6 +12,7 @@ import { QueuesModule } from './queues/queues.module';
 import { ShopifyModule } from './shopify/shopify.module';
 import { ProfilesModule } from './profiles/profiles.module';
 import { MerchantModule } from './merchant/merchant.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { MerchantModule } from './merchant/merchant.module';
     ShopifyModule,
     ProfilesModule,
     MerchantModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
