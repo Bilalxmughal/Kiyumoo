@@ -76,6 +76,12 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - `AdminModule`: GET /v1/admin/merchant-applications (list + ?status filter), PATCH /v1/admin/merchant-applications/:id (approve/reject).
 - Full admin test suite (5/5): list ✓, filter ✓, approve ✓, double-review 404 ✓, no-token 401 ✓.
 
+## Phase 06 — Merchant Onboarding Step 4 (complete 2026-12-13, commit d4f8938)
+- `GET /v1/merchant/shopify` — returns `{ approved, shopify_domain, connected, session? }` for authenticated merchant.
+- RLS policies migration 000009: `shopify_sessions` superadmin-all, approved-merchant SELECT own (by shopify_domain match), backend INSERT/UPDATE (HMAC-verified OAuth is the security gate).
+- `ShopifyService.getMerchantPortalUrl()` — post-OAuth redirect goes to `SHOPIFY_MERCHANT_PORTAL_URL/dashboard/shopify?shop=...` instead of bare `/?shop=...` placeholder.
+- Test: `{ approved: true, shopify_domain: null, connected: false }` confirmed for testdev user.
+
 ## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
 - `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.
 - Webhook endpoint POST /v1/shopify/webhooks — HMAC-first (HMAC-SHA256 + base64, raw body via Fastify preParsing PassThrough hook), fire-and-forget dispatch, Shopify 5-s timeout safe.
