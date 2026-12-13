@@ -2,7 +2,8 @@ export default () => ({
   port:        parseInt(process.env.PORT ?? '3001', 10),
   corsOrigin:  process.env.CORS_ORIGIN ?? '*',
   supabase: {
-    url:       process.env.SUPABASE_URL!,
+    url:        process.env.SUPABASE_URL!,
+    anonKey:    process.env.SUPABASE_ANON_KEY!,
     serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY!,
     jwtSecret:  process.env.SUPABASE_JWT_SECRET!,
   },
