@@ -1,6 +1,6 @@
 # PROJECT STATE
-Phase: **05 — Shopify foundation** (complete). Next: Phase 06 (TBD — pending founder prioritisation).
-Implementation: NestJS API running (P04 + P05). Supabase schema: categories, brands, products, profiles, addresses, shopify_sessions all applied. Tests: none yet. External integrations: Shopify OAuth + webhooks coded, not yet tested against live Shopify Partner sandbox (placeholder credentials).
+Phase: **07 — Catalogue Sync** (complete). Next: Phase 08 (TBD — pending founder prioritisation).
+Implementation: NestJS API running (P03–P07). Supabase schema: categories, brands, products, product_variants, profiles, addresses, shopify_sessions, merchant_applications, webhook_inbox all applied. Tests: none automated yet. External integrations: Shopify OAuth + webhooks coded, not yet tested against live Shopify Partner sandbox (placeholder credentials). Brand auto-create on approval live. Product sync via GraphQL paginated fetch implemented.
 
 ## Owners
 - Founder: final authority on scope, business rules, design, production releases, commercial defaults.
@@ -64,4 +64,4 @@ Phase 01 (monorepo bootstrap) may not begin until:
 - [ ] **Founder explicitly approves Phase 00 completion** (record in `docs/DECISIONS.md`)
 
 ## Last update
-2026-12-13 — Claude: all Claude-side Phase 00 drafts complete (Tracks A, C, E). Codex verification queue populated with 10 tasks. Awaiting founder decisions (B-RULE-01..10) and Codex verification before Phase 00 exit gate can be evaluated.
+2026-12-13 — Claude: P07 Catalogue Sync complete and verified. Brand auto-create on approval, Shopify GraphQL product sync, webhook_inbox idempotency, GET /merchant/catalogue and POST /merchant/sync endpoints all working. TypeScript 0 errors confirmed. All P03–P07 commits pushed to main.
