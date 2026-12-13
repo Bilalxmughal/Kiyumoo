@@ -37,9 +37,9 @@ export class ProductsService {
     }
     if (q)        query = query.textSearch('name', q, { type: 'websearch' });
 
-    if (sort === 'newest')    query = query.order('created_at', { ascending: false });
-    if (sort === 'price_asc') query = query.order('price_pkr', { referencedTable: 'product_variants', ascending: true });
-    if (sort === 'price_desc') query = query.order('price_pkr', { referencedTable: 'product_variants', ascending: false });
+    if (sort === 'newest')     query = query.order('created_at', { ascending: false });
+    if (sort === 'price_asc')  query = query.order('default_price_pkr', { ascending: true });
+    if (sort === 'price_desc') query = query.order('default_price_pkr', { ascending: false });
 
     query = query.range(from, from + limit - 1);
 
