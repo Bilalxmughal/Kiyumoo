@@ -1,0 +1,9 @@
+{
+  "extends": "@kiyumoo/typescript-config/react-library.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "outDir": "build",
+    "paths": { "~/*": ["./app/*"] }
+  },
+  "include": ["env.d.ts", "**/*.ts", "**/*.tsx"]
+}
