@@ -42,6 +42,13 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - P00-E02 agent workflow doc drafted: project/WORKFLOW.md with role/authority table, task lifecycle, branch workflow, shared state file owners, evidence rules, Phase 00 exit gate.
 - P00-E03 Codex kickoff handoff written: 10 assigned tasks with acceptance criteria and operating rules. `docs/SECRETS_POLICY.md` created with policy, storage/rotation table, environment matrix, agent rules, incident response, and full .env.example variable list with placeholders. All Track C drafts complete.
 
+## Phase 02 — Design foundation (complete 2026-12-13, commit 940efc5)
+- `packages/tokens`: full token set — colors (Lime accent #D5FF3B, Cream bg #F3F1EB, dark text #27252C), typography, spacing, radius, elevation, animation.
+- `packages/ui`: Button (5 variants, 3 sizes, loading/disabled), Badge (7 variants), Input (label/hint/error), ProductCard (image, price, discount badge, cashback badge, wishlist), BrandCard (logo, verified, product count).
+- `apps/website/src/app/design-system` showcase page — all tokens and components visible at `/design-system`.
+- Fixed `.js` extension imports in both package index files (Next.js webpack requires bare imports).
+- typecheck: 0 errors on `@kiyumoo/tokens` and `@kiyumoo/ui`.
+
 ## Phase 04 — NestJS API foundation (complete 2026-12-13)
 - Root cause diagnosed: `anon`/`authenticated` PostgreSQL roles had no GRANT privileges on tables created via raw SQL migration. Fixed via `supabase/migrations/20261213000005_grants.sql` applied live.
 - `.env.local` corrected to use legacy JWT anon key (sb_publishable_ format not accepted as Bearer token by Supabase REST API).
