@@ -73,4 +73,19 @@ export class MerchantController {
   getShopifyStatus(@CurrentUser() user: JwtUser) {
     return this.svc.getShopifyStatus(user.id, user.accessToken);
   }
+
+  /** Synced product catalogue — approved merchants only */
+  @Get('catalogue')
+  @UseGuards(MerchantGuard)
+  getCatalogue(@CurrentUser() user: JwtUser) {
+    return this.svc.getCatalogue(user.id, user.accessToken);
+  }
+
+  /** Trigger full Shopify catalogue re-sync — approved merchants only */
+  @Post('sync')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(MerchantGuard)
+  triggerSync(@CurrentUser() user: JwtUser) {
+    return this.svc.triggerSync(user.id, user.accessToken);
+  }
 }

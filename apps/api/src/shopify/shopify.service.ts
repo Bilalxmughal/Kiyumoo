@@ -79,9 +79,26 @@ export class ShopifyService {
 
   async upsertSession(shop: string, accessToken: string, scope: string): Promise<void> {
     const encrypted = this.encrypt(accessToken);
+
+    // Link to brand if one exists with this shopify_domain
+    const { data: brand } = await this.db.client
+      .from('brands')
+      .select('id')
+      .eq('shopify_domain', shop)
+      .maybeSingle();
+
     const { error } = await this.db.client
       .from('shopify_sessions')
-      .upsert({ shop, access_token: encrypted, scope, updated_at: new Date().toISOString() }, { onConflict: 'shop' });
+      .upsert(
+        {
+          shop,
+          access_token: encrypted,
+          scope,
+          brand_id: brand?.id ?? null,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'shop' },
+      );
     if (error) throw error;
   }
 
@@ -147,6 +164,140 @@ export class ShopifyService {
     return json.data as T;
   }
 
+  // ── Full product sync helpers ────────────────────────────────────────
+
+  async fetchAllProducts(shop: string): Promise<ShopifyProductPayload[]> {
+    const GET_PRODUCTS = `
+      query GetProducts($cursor: String) {
+        products(first: 250, after: $cursor) {
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            id title bodyHtml status tags updatedAt
+            images(first: 10) { nodes { url } }
+            variants(first: 100) {
+              nodes {
+                id sku title price compareAtPrice inventoryQuantity barcode
+                selectedOptions { name value }
+                inventoryItem { id }
+              }
+            }
+          }
+        }
+      }`;
+
+    const all: ShopifyProductPayload[] = [];
+    let cursor: string | undefined;
+
+    do {
+      const data = await this.graphql<{
+        products: {
+          pageInfo: { hasNextPage: boolean; endCursor: string };
+          nodes: GqlProduct[];
+        };
+      }>(shop, GET_PRODUCTS, cursor ? { cursor } : {});
+
+      for (const p of data.products.nodes) {
+        const numericId = p.id.replace('gid://shopify/Product/', '');
+        all.push({
+          id: Number(numericId),
+          title: p.title,
+          body_html: p.bodyHtml,
+          status: p.status.toLowerCase(),
+          tags: p.tags?.join ? p.tags.join(', ') : (p.tags as string),
+          updated_at: p.updatedAt,
+          images: (p.images.nodes ?? []).map(img => ({ src: img.url })),
+          variants: (p.variants.nodes ?? []).map(v => {
+            const variantNumericId = v.id.replace('gid://shopify/ProductVariant/', '');
+            const inventoryItemId = v.inventoryItem?.id
+              ? Number(v.inventoryItem.id.replace('gid://shopify/InventoryItem/', ''))
+              : undefined;
+            const color = v.selectedOptions?.find(o => o.name.toLowerCase() === 'color')?.value ?? null;
+            const size  = v.selectedOptions?.find(o => o.name.toLowerCase() === 'size')?.value
+              ?? (v.title !== 'Default Title' ? v.title : null);
+            return {
+              id: Number(variantNumericId),
+              sku: v.sku ?? null,
+              title: v.title,
+              price: v.price,
+              compare_at_price: v.compareAtPrice ?? null,
+              inventory_quantity: v.inventoryQuantity ?? 0,
+              inventory_item_id: inventoryItemId,
+              option1: size,
+              option2: color,
+              barcode: v.barcode ?? null,
+            };
+          }),
+        });
+      }
+
+      if (data.products.pageInfo.hasNextPage) {
+        cursor = data.products.pageInfo.endCursor;
+      } else {
+        break;
+      }
+    } while (cursor);
+
+    return all;
+  }
+
+  async upsertProductForBrand(brandId: string, product: ShopifyProductPayload): Promise<void> {
+    const externalProductId = String(product.id);
+    const images = (product.images ?? []).map(img => img.src).filter(Boolean);
+    const productStatus: 'active' | 'draft' | 'archived' =
+      product.status === 'active' ? 'active' :
+      product.status === 'archived' ? 'archived' : 'draft';
+    const tags = product.tags
+      ? product.tags.split(',').map(t => t.trim()).filter(Boolean)
+      : [];
+
+    const { data: upserted, error: productErr } = await this.db.client
+      .from('products')
+      .upsert(
+        {
+          brand_id: brandId,
+          external_product_id: externalProductId,
+          name: product.title,
+          description: product.body_html ?? null,
+          images,
+          status: productStatus,
+          tags,
+          shopify_updated_at: product.updated_at ?? null,
+        },
+        { onConflict: 'brand_id,external_product_id', ignoreDuplicates: false },
+      )
+      .select('id')
+      .single();
+
+    if (productErr || !upserted) {
+      this.logger.error(`upsertProductForBrand failed for product ${product.id}: ${productErr?.message}`);
+      return;
+    }
+
+    for (const variant of product.variants ?? []) {
+      const pricePkr = Math.round(parseFloat(variant.price ?? '0') * 100);
+      const comparePricePkr = variant.compare_at_price
+        ? Math.round(parseFloat(variant.compare_at_price) * 100)
+        : null;
+
+      await this.db.client
+        .from('product_variants')
+        .upsert(
+          {
+            product_id: upserted.id,
+            external_variant_id: String(variant.id),
+            inventory_item_id: variant.inventory_item_id ? String(variant.inventory_item_id) : null,
+            sku: variant.sku ?? null,
+            size: variant.option1 ?? null,
+            color: variant.option2 ?? null,
+            price_pkr: pricePkr,
+            compare_price_pkr: comparePricePkr,
+            stock: variant.inventory_quantity ?? 0,
+          },
+          { onConflict: 'product_id,external_variant_id', ignoreDuplicates: false },
+        );
+    }
+  }
+
   // ── Crypto helpers ───────────────────────────────────────────────────
 
   private encrypt(plaintext: string): string {
@@ -164,4 +315,54 @@ export class ShopifyService {
     decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
     return decipher.update(Buffer.from(ctHex, 'hex')).toString('utf8') + decipher.final('utf8');
   }
+}
+
+// ── Shared Shopify payload types ────────────────────────────────────────
+
+export interface ShopifyProductPayload {
+  id: number;
+  title: string;
+  body_html?: string;
+  status?: string;
+  tags?: string;
+  updated_at?: string;
+  images?: Array<{ src: string }>;
+  variants?: ShopifyVariantPayload[];
+}
+
+export interface ShopifyVariantPayload {
+  id: number;
+  sku?: string | null;
+  title?: string;
+  price?: string;
+  compare_at_price?: string | null;
+  inventory_quantity?: number;
+  inventory_item_id?: number;
+  option1?: string | null;
+  option2?: string | null;
+  barcode?: string | null;
+}
+
+// GraphQL response shapes (internal)
+interface GqlProduct {
+  id: string;
+  title: string;
+  bodyHtml?: string;
+  status: string;
+  tags: string[] | string;
+  updatedAt: string;
+  images: { nodes: Array<{ url: string }> };
+  variants: { nodes: GqlVariant[] };
+}
+
+interface GqlVariant {
+  id: string;
+  sku?: string | null;
+  title?: string;
+  price: string;
+  compareAtPrice?: string | null;
+  inventoryQuantity?: number;
+  barcode?: string | null;
+  selectedOptions?: Array<{ name: string; value: string }>;
+  inventoryItem?: { id: string };
 }

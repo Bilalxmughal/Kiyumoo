@@ -83,6 +83,19 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - Test: `{ approved: true, shopify_domain: null, connected: false }` confirmed for testdev user.
 - Step 5 (MerchantGuard): `MerchantGuard` checks `merchant_applications` for `status=approved` via `forUser`; applied to `/v1/merchant/shopify`; exported from `MerchantModule` for reuse in future phases. 403 on no-application, 401 on bad token confirmed.
 
+## Phase 07 — Catalogue Sync (complete 2026-12-13)
+- DB migration 000010: `brands.shopify_domain` (unique), `brands.contact_email`; `products.external_product_id` + `shopify_updated_at` with partial unique index on `(brand_id, external_product_id)`; `product_variants.external_variant_id` + `inventory_item_id` with partial unique index; `webhook_inbox` table (idempotency_key unique, status check enum, indexed on status+received_at and shop+topic).
+- RLS enabled on `brands`, `products`, `product_variants` (were unprotected). Backend write policies added to all three tables to allow webhook/admin service inserts.
+- Brand auto-create on admin approval: `AdminService.reviewApplication()` calls `createBrandForApplication()` when `status=approved` and `brand_id` is null — creates `brands` row with `status=approved`, copies `shopify_domain` from application, links `merchant_applications.brand_id`.
+- Shopify OAuth → `upsertSession()` now queries `brands.shopify_domain` to set `shopify_sessions.brand_id` on install.
+- `ShopifyWebhookService`: added `products/create`, `products/update` (delegated to `ShopifyService.upsertProductForBrand`) and `products/delete` (archives product) handlers. `dispatch()` now accepts `webhookId` for idempotent insert into `webhook_inbox`.
+- `ShopifyService.fetchAllProducts(shop)` — GraphQL paginated fetch (250/page) over all products + variants, normalising GID strings to numeric IDs, mapping `selectedOptions` to size/color.
+- `ShopifyService.upsertProductForBrand(brandId, product)` — shared upsert logic via `ON CONFLICT (brand_id, external_product_id)`, variant upsert on `ON CONFLICT (product_id, external_variant_id)`. Price: Shopify string × 100 → paisa integer.
+- `GET /v1/merchant/catalogue` — returns brand's synced products + variants (MerchantGuard).
+- `POST /v1/merchant/sync` — triggers full Shopify GraphQL re-sync inline; returns `{ ok, brand_id, shop, synced_count }`.
+- `MerchantModule` now imports `ShopifyModule` (ShopifyService injected into MerchantService).
+- TypeScript types regenerated: `webhook_inbox`, `brands.shopify_domain`, `products.external_product_id`, `product_variants.external_variant_id` all reflected.
+
 ## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
 - `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.
 - Webhook endpoint POST /v1/shopify/webhooks — HMAC-first (HMAC-SHA256 + base64, raw body via Fastify preParsing PassThrough hook), fire-and-forget dispatch, Shopify 5-s timeout safe.

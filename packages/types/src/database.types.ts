@@ -72,6 +72,7 @@ export type Database = {
         Row: {
           cashback_pct: number
           city: string | null
+          contact_email: string | null
           cover_url: string | null
           created_at: string
           description: string | null
@@ -82,6 +83,7 @@ export type Database = {
           name: string
           owner_id: string | null
           province: Database["public"]["Enums"]["pk_province"] | null
+          shopify_domain: string | null
           slug: string
           status: Database["public"]["Enums"]["brand_status"]
           updated_at: string
@@ -91,6 +93,7 @@ export type Database = {
         Insert: {
           cashback_pct?: number
           city?: string | null
+          contact_email?: string | null
           cover_url?: string | null
           created_at?: string
           description?: string | null
@@ -101,6 +104,7 @@ export type Database = {
           name: string
           owner_id?: string | null
           province?: Database["public"]["Enums"]["pk_province"] | null
+          shopify_domain?: string | null
           slug: string
           status?: Database["public"]["Enums"]["brand_status"]
           updated_at?: string
@@ -109,6 +113,7 @@ export type Database = {
         Update: {
           cashback_pct?: number
           city?: string | null
+          contact_email?: string | null
           cover_url?: string | null
           created_at?: string
           description?: string | null
@@ -119,6 +124,7 @@ export type Database = {
           name?: string
           owner_id?: string | null
           province?: Database["public"]["Enums"]["pk_province"] | null
+          shopify_domain?: string | null
           slug?: string
           status?: Database["public"]["Enums"]["brand_status"]
           updated_at?: string
@@ -409,7 +415,9 @@ export type Database = {
           color_hex: string | null
           compare_price_pkr: number | null
           created_at: string
+          external_variant_id: string | null
           id: string
+          inventory_item_id: string | null
           is_default: boolean
           price_pkr: number
           product_id: string
@@ -423,7 +431,9 @@ export type Database = {
           color_hex?: string | null
           compare_price_pkr?: number | null
           created_at?: string
+          external_variant_id?: string | null
           id?: string
+          inventory_item_id?: string | null
           is_default?: boolean
           price_pkr: number
           product_id: string
@@ -436,7 +446,9 @@ export type Database = {
           color_hex?: string | null
           compare_price_pkr?: number | null
           created_at?: string
+          external_variant_id?: string | null
           id?: string
+          inventory_item_id?: string | null
           is_default?: boolean
           price_pkr?: number
           product_id?: string
@@ -461,9 +473,11 @@ export type Database = {
           created_at: string
           default_price_pkr: number
           description: string | null
+          external_product_id: string | null
           id: string
           images: string[]
           name: string
+          shopify_updated_at: string | null
           status: Database["public"]["Enums"]["product_status"]
           tags: string[]
           updated_at: string
@@ -475,9 +489,11 @@ export type Database = {
           created_at?: string
           default_price_pkr?: number
           description?: string | null
+          external_product_id?: string | null
           id?: string
           images?: string[]
           name: string
+          shopify_updated_at?: string | null
           status?: Database["public"]["Enums"]["product_status"]
           tags?: string[]
           updated_at?: string
@@ -488,9 +504,11 @@ export type Database = {
           created_at?: string
           default_price_pkr?: number
           description?: string | null
+          external_product_id?: string | null
           id?: string
           images?: string[]
           name?: string
+          shopify_updated_at?: string | null
           status?: Database["public"]["Enums"]["product_status"]
           tags?: string[]
           updated_at?: string
@@ -581,6 +599,46 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      webhook_inbox: {
+        Row: {
+          error: string | null
+          id: string
+          idempotency_key: string
+          payload: NonNullable<Json>
+          processed_at: string | null
+          received_at: string
+          shop: string | null
+          source: string
+          status: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          error?: string | null
+          id?: string
+          idempotency_key: string
+          payload: NonNullable<Json>
+          processed_at?: string | null
+          received_at?: string
+          shop?: string | null
+          source: string
+          status?: string
+          topic: string
+        }
+        Update: {
+          error?: string | null
+          id?: string
+          idempotency_key?: string
+          payload?: NonNullable<Json>
+          processed_at?: string | null
+          received_at?: string
+          shop?: string | null
+          source?: string
+          status?: string
+          topic?: string
+        }
+        Relationships: []
       }
       wishlists: {
         Row: {

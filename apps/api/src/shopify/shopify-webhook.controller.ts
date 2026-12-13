@@ -31,9 +31,10 @@ export class ShopifyWebhookController {
   @Post()
   @HttpCode(200)
   async handle(@Req() req: FastifyRequest, @Res() reply: FastifyReply) {
-    const hmacHeader = req.headers['x-shopify-hmac-sha256'] as string;
-    const topic      = req.headers['x-shopify-topic'] as string;
-    const shop       = req.headers['x-shopify-shop-domain'] as string;
+    const hmacHeader    = req.headers['x-shopify-hmac-sha256'] as string;
+    const topic         = req.headers['x-shopify-topic'] as string;
+    const shop          = req.headers['x-shopify-shop-domain'] as string;
+    const webhookId     = req.headers['x-shopify-webhook-id'] as string | undefined;
 
     // rawBody is attached by the Fastify raw body plugin registered in main.ts
     const rawBody = (req as unknown as { rawBody?: Buffer }).rawBody;
@@ -53,7 +54,7 @@ export class ShopifyWebhookController {
     this.logger.log(`Webhook received: topic=${topic} shop=${shop}`);
 
     // Fire-and-forget; Shopify requires 200 within 5 s
-    this.webhookSvc.dispatch(topic, shop, payload).catch(err =>
+    this.webhookSvc.dispatch(topic, shop, payload, webhookId).catch(err =>
       this.logger.error(`Webhook dispatch error topic=${topic}: ${err}`),
     );
 
