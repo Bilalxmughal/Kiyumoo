@@ -2,17 +2,21 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
-import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  const isProd = process.env.NODE_ENV === 'production';
+
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter(),
-    { bufferLogs: true },
+    new FastifyAdapter({
+      logger: {
+        level: isProd ? 'info' : 'debug',
+        transport: isProd ? undefined : { target: 'pino-pretty', options: { colorize: true, singleLine: true } },
+        redact: ['req.headers.authorization'],
+      },
+    }),
   );
-
-  app.useLogger(app.get(Logger));
 
   const cfg = app.get(ConfigService);
 
