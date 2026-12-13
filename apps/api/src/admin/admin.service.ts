@@ -87,7 +87,8 @@ export class AdminService {
         instagram_url: (app.instagram_url as string) ?? null,
         shopify_domain: (app.shopify_domain as string) ?? null,
         city: (app.city as string) ?? null,
-        province: (app.province as string) ?? null,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        province: (app.province as any) ?? null,
         status: 'approved',
         owner_id: app.applicant_id as string,
       })

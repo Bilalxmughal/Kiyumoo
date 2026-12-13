@@ -203,7 +203,7 @@ export class ShopifyService {
           title: p.title,
           body_html: p.bodyHtml,
           status: p.status.toLowerCase(),
-          tags: p.tags?.join ? p.tags.join(', ') : (p.tags as string),
+          tags: Array.isArray(p.tags) ? p.tags.join(', ') : (p.tags as string ?? ''),
           updated_at: p.updatedAt,
           images: (p.images.nodes ?? []).map(img => ({ src: img.url })),
           variants: (p.variants.nodes ?? []).map(v => {

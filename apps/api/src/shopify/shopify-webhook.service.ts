@@ -36,7 +36,7 @@ export class ShopifyWebhookService {
           topic,
           shop,
           idempotency_key: webhookId,
-          payload: payload as object,
+          payload: JSON.parse(JSON.stringify(payload)),
         })
         .then(({ error }) => {
           if (error && !error.message.includes('duplicate')) {
