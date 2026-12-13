@@ -1,16 +1,27 @@
 import { Controller, Post, Get, Body, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
+import { IsEmail, IsString, IsOptional, MinLength } from 'class-validator';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard, JwtUser } from './jwt-auth.guard';
 import { CurrentUser } from './current-user.decorator';
 
 class RegisterDto {
+  @IsEmail()
   email!: string;
+
+  @IsString()
+  @MinLength(8)
   password!: string;
+
+  @IsString()
+  @IsOptional()
   full_name?: string;
 }
 
 class LoginDto {
+  @IsEmail()
   email!: string;
+
+  @IsString()
   password!: string;
 }
 
@@ -40,6 +51,6 @@ export class AuthController {
   @Get('me')
   @UseGuards(JwtAuthGuard)
   me(@CurrentUser() user: JwtUser) {
-    return this.svc.getProfile(user.id);
+    return this.svc.getProfile(user.id, user.accessToken);
   }
 }

@@ -1,34 +1,25 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
+import { SupabaseService } from '../supabase/supabase.service';
 
 export interface JwtUser {
   id: string;
   email?: string;
   phone?: string;
   role: string;
+  accessToken: string;
 }
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
-  constructor(
-    private readonly jwtService: JwtService,
-    private readonly cfg: ConfigService,
-  ) {}
+  constructor(private readonly supabase: SupabaseService) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const request = ctx.switchToHttp().getRequest();
     const token = this.extractToken(request);
     if (!token) throw new UnauthorizedException();
-    try {
-      const payload = await this.jwtService.verifyAsync(token, {
-        secret: this.cfg.get<string>('supabase.jwtSecret'),
-        audience: 'authenticated',
-      });
-      request.user = { id: payload.sub, email: payload.email, phone: payload.phone, role: payload.role } satisfies JwtUser;
-    } catch {
-      throw new UnauthorizedException();
-    }
+    const { data: { user }, error } = await this.supabase.client.auth.getUser(token);
+    if (error || !user) throw new UnauthorizedException();
+    request.user = { id: user.id, email: user.email, phone: user.phone, role: user.role ?? 'authenticated', accessToken: token } satisfies JwtUser;
     return true;
   }
 
