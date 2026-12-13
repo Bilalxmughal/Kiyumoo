@@ -5,16 +5,14 @@ import { SupabaseService } from '../supabase/supabase.service';
 export class BrandsService {
   constructor(private readonly db: SupabaseService) {}
 
-  async findAll({ category, page, limit }: { category?: string; page: number; limit: number }) {
+  async findAll({ page, limit }: { category?: string; page: number; limit: number }) {
     const from = (page - 1) * limit;
-    let q = this.db.client
+    const { data, error, count } = await this.db.client
       .from('brands')
       .select('id, slug, name, logo_url, cover_url, is_verified, cashback_pct, city, province', { count: 'exact' })
       .eq('status', 'approved')
       .range(from, from + limit - 1)
       .order('name');
-
-    const { data, error, count } = await q;
     if (error) throw error;
     return { data, meta: { total: count ?? 0, page, limit } };
   }

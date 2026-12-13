@@ -121,6 +121,9 @@ export type Database = {
         ]
       }
       categories: {
+        Row: { created_at: string; id: string; image_url: string | null; name: string; parent_id: string | null; slug: string; sort_order: number }
+        Insert: { created_at?: string; id?: string; image_url?: string | null; name: string; parent_id?: string | null; slug: string; sort_order?: number }
+        Update: { created_at?: string; id?: string; image_url?: string | null; name?: string; parent_id?: string | null; slug?: string; sort_order?: number }
         Relationships: [{ foreignKeyName: "categories_parent_id_fkey"; columns: ["parent_id"]; isOneToOne: false; referencedRelation: "categories"; referencedColumns: ["id"] }]
       }
       order_items: {
@@ -188,12 +191,13 @@ export type Database = {
   }
 }
 
-type DefaultSchema = Database["public"]
+type PublicSchema = Database["public"]
+type PublicTables = PublicSchema["Tables"]
 
-export type Tables<T extends keyof DefaultSchema["Tables"]> = DefaultSchema["Tables"][T]["Row"]
-export type TablesInsert<T extends keyof DefaultSchema["Tables"]> = DefaultSchema["Tables"][T]["Insert"]
-export type TablesUpdate<T extends keyof DefaultSchema["Tables"]> = DefaultSchema["Tables"][T]["Update"]
-export type Enums<T extends keyof DefaultSchema["Enums"]> = DefaultSchema["Enums"][T]
+export type Tables<T extends keyof PublicTables> = PublicTables[T]["Row"]
+export type TablesInsert<T extends keyof PublicTables> = PublicTables[T]["Insert"]
+export type TablesUpdate<T extends keyof PublicTables> = PublicTables[T]["Update"]
+export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T]
 
 // Convenience row types
 export type Profile        = Tables<"profiles">
