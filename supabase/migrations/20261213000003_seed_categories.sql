@@ -1,39 +1,26 @@
--- =============================================================
--- Kiyumoo — Seed: Base Categories
--- Phase 03 | 2026-12-13
--- =============================================================
+-- Seed: root categories + sub-categories (English only)
+insert into public.categories (id, slug, name, parent_id, sort_order) values
+  ('cat-women',       'women',       'Women',       null, 1),
+  ('cat-men',         'men',         'Men',         null, 2),
+  ('cat-kids',        'kids',        'Kids',        null, 3),
+  ('cat-beauty',      'beauty',      'Beauty',      null, 4),
+  ('cat-accessories', 'accessories', 'Accessories', null, 5),
+  ('cat-home',        'home',        'Home & Living', null, 6),
 
-insert into public.categories (slug, name, name_ur, sort_order) values
-  ('women',       'Women',          'خواتین',      1),
-  ('men',         'Men',            'مردانہ',      2),
-  ('kids',        'Kids',           'بچے',         3),
-  ('home-living', 'Home & Living',  'گھر',         4),
-  ('beauty',      'Beauty',         'بیوٹی',       5),
-  ('accessories', 'Accessories',    'لوازمات',     6);
+  -- Women sub-categories
+  ('cat-women-unstitched', 'women-unstitched', 'Unstitched',    'cat-women', 1),
+  ('cat-women-stitched',   'women-stitched',   'Ready to Wear', 'cat-women', 2),
+  ('cat-women-shoes',      'women-shoes',      'Shoes',         'cat-women', 3),
 
--- Sub-categories: Women
-insert into public.categories (slug, name, name_ur, parent_id, sort_order)
-select 'women-' || sub.slug, sub.name, sub.name_ur, c.id, sub.sort
-from public.categories c,
-(values
-  ('unstitched',  'Unstitched',   'بنا سلا',    1),
-  ('stitched',    'Stitched',     'سلا ہوا',    2),
-  ('western',     'Western',      'ویسٹرن',      3),
-  ('abayas',      'Abayas',       'عبایہ',       4),
-  ('shoes',       'Shoes',        'جوتے',        5),
-  ('bags',        'Bags',         'بیگ',         6)
-) as sub(slug, name, name_ur, sort)
-where c.slug = 'women';
+  -- Men sub-categories
+  ('cat-men-shalwar',  'men-shalwar',   'Shalwar Kameez', 'cat-men', 1),
+  ('cat-men-western',  'men-western',   'Western Wear',   'cat-men', 2),
+  ('cat-men-shoes',    'men-shoes',     'Shoes',          'cat-men', 3),
 
--- Sub-categories: Men
-insert into public.categories (slug, name, name_ur, parent_id, sort_order)
-select 'men-' || sub.slug, sub.name, sub.name_ur, c.id, sub.sort
-from public.categories c,
-(values
-  ('shalwar-kameez', 'Shalwar Kameez', 'شلوار قمیض', 1),
-  ('shirts',         'Shirts',          'قمیضیں',      2),
-  ('trousers',       'Trousers',        'پتلون',        3),
-  ('shoes',          'Shoes',           'جوتے',         4),
-  ('watches',        'Watches',         'گھڑیاں',       5)
-) as sub(slug, name, name_ur, sort)
-where c.slug = 'men';
+  -- Beauty sub-category
+  ('cat-beauty-skincare', 'beauty-skincare', 'Skincare', 'cat-beauty', 1)
+
+on conflict (id) do update set
+  slug       = excluded.slug,
+  name       = excluded.name,
+  sort_order = excluded.sort_order;

@@ -34,7 +34,7 @@ create table public.categories (
   id            uuid primary key default uuid_generate_v4(),
   slug          text unique not null,
   name          text not null,
-  name_ur       text,
+  
   parent_id     uuid references public.categories(id) on delete set null,
   image_url     text,
   sort_order    int not null default 0,
