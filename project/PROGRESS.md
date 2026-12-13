@@ -41,3 +41,18 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - P00-E01 repo hygiene files drafted: .editorconfig, .gitattributes, CODEOWNERS, .github PR + issue templates, docs/COMMIT_CONVENTION.md. LICENSE pending founder choice.
 - P00-E02 agent workflow doc drafted: project/WORKFLOW.md with role/authority table, task lifecycle, branch workflow, shared state file owners, evidence rules, Phase 00 exit gate.
 - P00-E03 Codex kickoff handoff written: 10 assigned tasks with acceptance criteria and operating rules. `docs/SECRETS_POLICY.md` created with policy, storage/rotation table, environment matrix, agent rules, incident response, and full .env.example variable list with placeholders. All Track C drafts complete.
+
+## Phase 04 — NestJS API foundation (complete 2026-12-13)
+- Root cause diagnosed: `anon`/`authenticated` PostgreSQL roles had no GRANT privileges on tables created via raw SQL migration. Fixed via `supabase/migrations/20261213000005_grants.sql` applied live.
+- `.env.local` corrected to use legacy JWT anon key (sb_publishable_ format not accepted as Bearer token by Supabase REST API).
+- GET /v1/categories, /v1/brands, /v1/products all return 200. Health endpoint confirmed.
+
+## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
+- `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.
+- Webhook endpoint POST /v1/shopify/webhooks — HMAC-first (HMAC-SHA256 + base64, raw body via Fastify preParsing PassThrough hook), fire-and-forget dispatch, Shopify 5-s timeout safe.
+- GDPR mandatory webhooks stubbed: customers/data_request, customers/redact, shop/redact.
+- orders/create handler extracts cart_source_id from note_attributes (TODO Phase 12).
+- orders/paid handler queues commission/cashback jobs (TODO Phase 14/15).
+- AttributionService: JWT issue/verify + cartSourceId UUID for Shopify cart attribution.
+- shopify_sessions Supabase table created and applied (migration 20261213000006).
+- All existing endpoints (categories, brands, products) verified unaffected.

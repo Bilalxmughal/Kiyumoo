@@ -1,6 +1,6 @@
 # PROJECT STATE
-Phase: 00 (Documentation and feasibility) — **COMPLETE. Founder approved 2026-12-13. Phase 01 authorised.**
-Implementation: none. Tests: none. External integrations verified: none (Codex verification queue populated).
+Phase: **05 — Shopify foundation** (complete). Next: Phase 06 (TBD — pending founder prioritisation).
+Implementation: NestJS API running (P04 + P05). Supabase schema: categories, brands, products, profiles, addresses, shopify_sessions all applied. Tests: none yet. External integrations: Shopify OAuth + webhooks coded, not yet tested against live Shopify Partner sandbox (placeholder credentials).
 
 ## Owners
 - Founder: final authority on scope, business rules, design, production releases, commercial defaults.
