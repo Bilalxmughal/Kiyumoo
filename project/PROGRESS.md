@@ -54,12 +54,14 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - `.env.local` corrected to use legacy JWT anon key (sb_publishable_ format not accepted as Bearer token by Supabase REST API).
 - GET /v1/categories, /v1/brands, /v1/products all return 200. Health endpoint confirmed.
 
-## Phase 03 — Auth + Profiles (complete 2026-12-13, commit da18ef0)
-- `AuthService`: `auth.admin.createUser()` (email_confirm:true, skips confirmation email), login via Supabase Auth REST token endpoint (anon key), `getProfile()` from profiles table.
-- `AuthController`: POST /v1/auth/register, POST /v1/auth/login, POST /v1/auth/logout, GET /v1/auth/me — all protected where required by JwtAuthGuard.
-- `ProfilesModule`: GET /v1/profile/me, PATCH /v1/profile/me — both behind JwtAuthGuard; partial update (full_name, phone, avatar_url).
-- Added `SUPABASE_ANON_KEY` to `configuration.ts` and `.env.local` for the token endpoint call.
-- ProfilesModule wired into AppModule; AuthModule updated with controller + service.
+## Phase 03 — Auth + Profiles (complete 2026-12-13, commit 6ed5d9f)
+- `AuthService`: login via Supabase Auth REST token endpoint (anon key), `getProfile()` from profiles table.
+- `AuthController`: POST /v1/auth/register, POST /v1/auth/login, POST /v1/auth/logout, GET /v1/auth/me.
+- `ProfilesModule`: GET /v1/profile/me, PATCH /v1/profile/me — both behind JwtAuthGuard; partial update.
+- **JwtAuthGuard**: Supabase GoTrue issues ES256 JWTs; replaced HS256 `jwtService.verifyAsync` with `supabase.auth.getUser(token)`.
+- **RLS fix**: `SupabaseService.forUser(accessToken)` creates user-scoped client; profile queries use it so `auth.uid()` matches and RLS passes without needing the service role key.
+- **DTO validation**: added `class-validator` decorators to all DTOs — `ValidationPipe({ whitelist: true })` was stripping undecorated properties.
+- Full test suite: login ✓, GET /auth/me ✓, GET /profile/me ✓, PATCH /profile/me ✓, 401 no-token ✓, 401 wrong-password ✓.
 
 ## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
 - `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.
