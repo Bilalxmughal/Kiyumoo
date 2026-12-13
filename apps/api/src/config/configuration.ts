@@ -11,4 +11,11 @@ export default () => ({
     port: parseInt(process.env.REDIS_PORT ?? '6379', 10),
     password: process.env.REDIS_PASSWORD,
   },
+  shopify: {
+    apiKey:           process.env.SHOPIFY_API_KEY!,
+    apiSecret:        process.env.SHOPIFY_API_SECRET!,
+    appUrl:           process.env.SHOPIFY_APP_URL!,
+    encryptKey:       process.env.SHOPIFY_ENCRYPT_KEY!,
+    attributionSecret: process.env.SHOPIFY_ATTRIBUTION_SECRET!,
+  },
 });

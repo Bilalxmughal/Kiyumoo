@@ -172,6 +172,14 @@ export type Database = {
           { foreignKeyName: "wishlists_user_id_fkey"; columns: ["user_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ]
       }
+      shopify_sessions: {
+        Row: { id: string; shop: string; access_token: string; scope: string; brand_id: string | null; installed_at: string; updated_at: string }
+        Insert: { id?: string; shop: string; access_token: string; scope: string; brand_id?: string | null; installed_at?: string; updated_at?: string }
+        Update: { id?: string; shop?: string; access_token?: string; scope?: string; brand_id?: string | null; installed_at?: string; updated_at?: string }
+        Relationships: [
+          { foreignKeyName: "shopify_sessions_brand_id_fkey"; columns: ["brand_id"]; isOneToOne: false; referencedRelation: "brands"; referencedColumns: ["id"] }
+        ]
+      }
     }
     Views: { [_ in never]: never }
     Functions: {
