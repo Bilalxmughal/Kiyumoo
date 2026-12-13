@@ -23,8 +23,18 @@ export class ProductsService {
       .eq('status', 'active')
       .eq('product_variants.is_default', true);
 
-    if (category) query = query.eq('category.slug', category);
-    if (brand)    query = query.eq('brand.slug', brand);
+    // PostgREST filters on joined relations only nullify the join object —
+    // they do not exclude the parent row. Resolve slug → UUID first.
+    if (brand) {
+      const { data: b } = await this.db.client
+        .from('brands').select('id').eq('slug', brand).eq('status', 'approved').single();
+      query = query.eq('brand_id', b?.id ?? '00000000-0000-0000-0000-000000000000');
+    }
+    if (category) {
+      const { data: c } = await this.db.client
+        .from('categories').select('id').eq('slug', category).single();
+      query = query.eq('category_id', c?.id ?? '00000000-0000-0000-0000-000000000000');
+    }
     if (q)        query = query.textSearch('name', q, { type: 'websearch' });
 
     if (sort === 'newest')    query = query.order('created_at', { ascending: false });
