@@ -4,6 +4,7 @@ import { MerchantService } from './merchant.service';
 import type { Enums } from '@kiyumoo/types';
 import { JwtAuthGuard, JwtUser } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
+import { MerchantGuard } from './merchant.guard';
 
 class ApplyDto {
   @IsString()
@@ -66,8 +67,9 @@ export class MerchantController {
     return this.svc.withdraw(user.id, user.accessToken);
   }
 
-  /** Shopify store connection status for approved merchant */
+  /** Shopify store connection status — approved merchants only */
   @Get('shopify')
+  @UseGuards(MerchantGuard)
   getShopifyStatus(@CurrentUser() user: JwtUser) {
     return this.svc.getShopifyStatus(user.id, user.accessToken);
   }
