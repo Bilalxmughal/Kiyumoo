@@ -15,7 +15,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Kiyumoo — Pakistan's Curated Marketplace',
+  title: "Kiyumoo — Pakistan's Curated Marketplace",
   description: 'Discover the best Pakistani brands, all in one place.',
 };
 
