@@ -1,11 +1,10 @@
+'use client';
 import { Button } from '@kiyumoo/ui';
 import { Badge } from '@kiyumoo/ui';
 import { Input } from '@kiyumoo/ui';
 import { ProductCard } from '@kiyumoo/ui';
 import { BrandCard } from '@kiyumoo/ui';
 import { colors, palette } from '@kiyumoo/tokens';
-
-export const metadata = { title: 'Design System — Kiyumoo' };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

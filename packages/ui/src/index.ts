@@ -1,5 +1,5 @@
-export { Button } from './Button.js';
-export { Badge } from './Badge.js';
-export { Input } from './Input.js';
-export { ProductCard } from './ProductCard.js';
-export { BrandCard } from './BrandCard.js';
+export { Button } from './Button';
+export { Badge } from './Badge';
+export { Input } from './Input';
+export { ProductCard } from './ProductCard';
+export { BrandCard } from './BrandCard';
