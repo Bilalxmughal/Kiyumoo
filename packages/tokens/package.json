@@ -1,0 +1,15 @@
+{
+  "name": "@kiyumoo/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@kiyumoo/typescript-config": "workspace:*",
+    "typescript": "^5.5.0"
+  }
+}

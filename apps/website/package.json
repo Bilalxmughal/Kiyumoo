@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@kiyumoo/tokens": "workspace:*",
     "@kiyumoo/types": "workspace:*",
+    "@kiyumoo/ui": "workspace:*",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
