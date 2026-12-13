@@ -13,7 +13,7 @@ import { QueuesModule } from './queues/queues.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, load: [configuration] }),
+    ConfigModule.forRoot({ isGlobal: true, load: [configuration], envFilePath: ['.env.local', '.env'] }),
 
     LoggerModule.forRoot({
       pinoHttp: {
