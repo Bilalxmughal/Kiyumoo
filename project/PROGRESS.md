@@ -63,6 +63,16 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - **DTO validation**: added `class-validator` decorators to all DTOs — `ValidationPipe({ whitelist: true })` was stripping undecorated properties.
 - Full test suite: login ✓, GET /auth/me ✓, GET /profile/me ✓, PATCH /profile/me ✓, 401 no-token ✓, 401 wrong-password ✓.
 
+## Phase 06 — Merchant Onboarding (Step 1 + Step 2 complete 2026-12-13)
+- `merchant_applications` table with RLS policies (migration 20261213000008): applicants can read own, insert, withdraw (pending only); superadmin gets full access.
+- `application_status` enum: pending/approved/rejected/withdrawn.
+- `MerchantModule`: `MerchantService` + `MerchantController` registered in AppModule.
+- POST /v1/merchant/apply — creates application (409 on duplicate pending/approved).
+- GET /v1/merchant/application — returns latest application.
+- DELETE /v1/merchant/application — withdraws pending application.
+- Full test suite (5/5): apply ✓, get ✓, duplicate 409 ✓, withdraw ✓, no-token 401 ✓.
+- Root cause fixed: `SUPABASE_SERVICE_ROLE_KEY` was set to a non-JWT value; reverted to anon key JWT so `auth.getUser()` apikey header is valid.
+
 ## Phase 05 — Shopify foundation (complete 2026-12-13, commit acae035)
 - `ShopifyModule` with OAuth install/callback, AES-256-GCM token encryption, Supabase session persistence.
 - Webhook endpoint POST /v1/shopify/webhooks — HMAC-first (HMAC-SHA256 + base64, raw body via Fastify preParsing PassThrough hook), fire-and-forget dispatch, Shopify 5-s timeout safe.
