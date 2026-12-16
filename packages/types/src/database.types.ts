@@ -68,6 +68,99 @@ export type Database = {
           },
         ]
       }
+      admin_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          changes: NonNullable<Json>
+          created_at: string
+          id: number
+          record_id: string | null
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          changes: NonNullable<Json>
+          created_at?: string
+          id?: never
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          changes?: NonNullable<Json>
+          created_at?: string
+          id?: never
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+      admin_members: {
+        Row: {
+          created_at: string
+          role_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_members_role_id_fkey"
+            columns: ["role_id"]
+            isOneToOne: false
+            referencedRelation: "admin_roles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admin_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      admin_roles: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          permissions: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          permissions?: string[]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          permissions?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       brands: {
         Row: {
           cashback_pct: number
@@ -218,6 +311,52 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      cms_items: {
+        Row: {
+          body: string | null
+          created_at: string
+          deep_link: string | null
+          ends_at: string | null
+          id: string
+          image_url: string | null
+          kind: string
+          sort_order: number
+          starts_at: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          deep_link?: string | null
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          kind: string
+          sort_order?: number
+          starts_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          deep_link?: string | null
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          kind?: string
+          sort_order?: number
+          starts_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       merchant_applications: {
         Row: {
@@ -468,6 +607,7 @@ export type Database = {
       }
       products: {
         Row: {
+          admin_hidden: boolean
           brand_id: string
           category_id: string | null
           created_at: string
@@ -484,6 +624,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          admin_hidden?: boolean
           brand_id: string
           category_id?: string | null
           created_at?: string
@@ -499,6 +640,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          admin_hidden?: boolean
           brand_id?: string
           category_id?: string | null
           created_at?: string
@@ -679,8 +821,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_dashboard_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      has_permission: { Args: { perm: string }; Returns: boolean }
       is_brand_admin: { Args: { brand_uuid: string }; Returns: boolean }
       is_superadmin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_admin_access: { Args: Record<PropertyKey, never>; Returns: Json }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }

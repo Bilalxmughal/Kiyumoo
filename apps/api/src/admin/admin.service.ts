@@ -1,5 +1,6 @@
 import { Injectable, InternalServerErrorException, Logger, NotFoundException } from '@nestjs/common';
 import { SupabaseService } from '../supabase/supabase.service';
+import type { JwtUser } from '../auth/jwt-auth.guard';
 
 export interface ReviewDto {
   status: 'approved' | 'rejected';
@@ -11,6 +12,12 @@ export class AdminService {
   private readonly logger = new Logger(AdminService.name);
 
   constructor(private readonly db: SupabaseService) {}
+
+  async me(user: JwtUser) {
+    const { data, error } = await this.db.forUser(user.accessToken).rpc('my_admin_access');
+    if (error || !data) throw new InternalServerErrorException();
+    return { id: user.id, ...(data as { superadmin: boolean; role: string | null; permissions: string[] }) };
+  }
 
   async listApplications(accessToken: string, status?: string) {
     let query = this.db.forUser(accessToken)

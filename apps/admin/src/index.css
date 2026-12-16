@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lime-brand: #d5ff3b;
+  --color-cream: #f3f1eb;
+  --color-ink: #27252c;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+}
