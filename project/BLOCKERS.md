@@ -41,6 +41,7 @@ Status values: Unverified (needs external evidence), Ambiguous (needs founder de
 - B-ENG-05 Secrets management, rotation policy, env boundary — `docs/SECRETS_POLICY.md` drafted 2026-12-13 (P00-C03): Supabase Vault for per-tenant secrets, CI secrets for deployment keys, `gitleaks` pre-commit/CI gate. Codex configures in Phase 01 E-track.
 - B-ENG-06 CMS version restore and targeting mechanism.
 - B-ENG-07 Observability stack details: Sentry project layout, OTel collector, log retention.
+- B-ENG-08 **Supabase service-role key missing.** `SUPABASE_SERVICE_ROLE_KEY` currently holds the anon key, and anon has no write grant on `products`, `product_variants` or `shopify_sessions`, so Shopify OAuth session save, full product sync and product webhooks fail (confirmed 2026-12-16). Founder action: put the real key in the API `.env.local` (never commit it). `webhook_inbox` anon insert should be revoked once the key is in place.
 
 ## Design signoff (Pending)
 - B-DSGN-01 Visual inspection of the Edafay source referenced in DESIGN_SYSTEM.md — not available in this package.

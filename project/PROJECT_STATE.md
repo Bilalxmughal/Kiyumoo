@@ -1,6 +1,6 @@
 # PROJECT STATE
-Phase: **07 — Catalogue Sync** (complete). Next: Phase 08 (TBD — pending founder prioritisation).
-Implementation: NestJS API running (P03–P07). Supabase schema: categories, brands, products, product_variants, profiles, addresses, shopify_sessions, merchant_applications, webhook_inbox all applied. Tests: none automated yet. External integrations: Shopify OAuth + webhooks coded, not yet tested against live Shopify Partner sandbox (placeholder credentials). Brand auto-create on approval live. Product sync via GraphQL paginated fetch implemented.
+Phase: **08 — Admin foundation** (implemented, independent review pending). Next: Phase 09 — Mobile UI.
+Implementation: NestJS API (P03–P08) and React/Vite admin app (`apps/admin`). Supabase schema adds admin_roles, admin_members, cms_items, admin_audit_log to the earlier tables. Tests: none automated yet. External integrations: Shopify OAuth + webhooks coded, not tested against a live Shopify sandbox; backend writes for sessions and product sync are blocked on a real service-role key (B-ENG-08).
 
 ## Owners
 - Founder: final authority on scope, business rules, design, production releases, commercial defaults.
@@ -64,4 +64,4 @@ Phase 01 (monorepo bootstrap) may not begin until:
 - [ ] **Founder explicitly approves Phase 00 completion** (record in `docs/DECISIONS.md`)
 
 ## Last update
-2026-12-13 — Claude: P07 Catalogue Sync complete and verified. Brand auto-create on approval, Shopify GraphQL product sync, webhook_inbox idempotency, GET /merchant/catalogue and POST /merchant/sync endpoints all working. TypeScript 0 errors confirmed. All P03–P07 commits pushed to main.
+2026-12-16 — Claude: P08 Admin foundation implemented and verified on the dev DB (roles/RLS, dashboard, management, CMS, audit log, admin UI), including RLS hardening. Open: B-ENG-08 service-role key; Codex independent review of P08.

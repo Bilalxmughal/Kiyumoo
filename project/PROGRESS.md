@@ -105,3 +105,12 @@ All ten Track A tasks (P00-A01..A10) have initial drafts committed to `main` (or
 - AttributionService: JWT issue/verify + cartSourceId UUID for Shopify cart attribution.
 - shopify_sessions Supabase table created and applied (migration 20261213000006).
 - All existing endpoints (categories, brands, products) verified unaffected.
+
+## Phase 08 — Admin foundation (implemented 2026-12-16; independent review pending)
+- Migration 20261216000011 (RLS hardening): closed self-promotion to superadmin via `profiles.role`, self-approved merchant applications, owner self-verify/unsuspend on brands, and the P07 `using=true` write policies that let any authenticated user edit or delete any product. No evidence of prior exploitation in the live data.
+- Migration 20261216000012: `admin_roles` + `admin_members` with `has_permission()` enforced in RLS, 9 seeded roles, `products.admin_hidden`, `cms_items`, trigger-written `admin_audit_log`, `admin_dashboard_stats()`.
+- API: `PermissionGuard`; `/v1/admin/*` for me, dashboard, applications, brands, products, categories, CMS, users, roles, members, audit logs; public `GET /v1/cms` (published + in schedule only).
+- `apps/admin`: React/Vite app (Tailwind, TanStack Query/Table, Zustand, Recharts, RHF/Zod, Lucide). Dev: `pnpm --filter @kiyumoo/admin dev` on :3002, proxies `/v1` to the API.
+- Verified against the live dev DB: customer gets 403 on admin endpoints; Marketing role gets CMS but not brands/users/roles/audit; superadmin flows (suspend brand, hide product, category CRUD, custom roles, audit) pass; UI login, application approval and CMS create exercised in a browser. No automated test suite added.
+- Deferred from `docs/ADMIN.md`: orders, logistics, finance, ads, support, notifications, reports/exports, remote config, homepage drag-and-drop builder, brand invites, bulk product actions, customer block/unblock.
+- Found: Shopify sync/webhook product writes and OAuth session persistence do not work until a real service-role key is configured (B-ENG-08). The P07 verification seeded its product via SQL and did not cover this.
